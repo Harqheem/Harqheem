@@ -3,10 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import { projects } from '../../data/projects.js';
 ---
-<Base title="Work · Akeem Saka" description="Every project by Akeem Ayopelumi Saka: web apps, mobile apps and interactive sites, each with the full case study.">
+<Base title="Work · Akeem Saka" description="Selected work by Akeem Ayopelumi Saka, picked from more than fifty projects: web apps, mobile apps and interactive sites, each with the full case study.">
   <section class="wrap top">
     <p class="eyebrow">Work</p>
     <h1 class="display">{projects.length} projects, each told in full.</h1>
+    <p class="lede">A selection from the 50+ products I have worked on: the ones I can show in full.</p>
   </section>
   <section class="wrap grp">
     <div class="grid">{projects.map((p) => <Card p={p} />)}</div>
@@ -15,6 +16,7 @@ import { projects } from '../../data/projects.js';
 <style>
   .top{padding-top:64px}
   h1{font-size:clamp(48px,8vw,120px);margin-top:16px;max-width:13ch}
+  .lede{margin-top:24px;font-size:20px;line-height:1.55;color:var(--ink-2);max-width:40ch}
   .grp{padding-top:72px}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:64px 32px}
   @media (max-width:760px){.grid{grid-template-columns:1fr}}
