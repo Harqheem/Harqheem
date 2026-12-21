@@ -43,7 +43,7 @@ export const projects = [
       type: 'Raleway across the product, with a tightened scale after the audit.',
       note: 'One navy for actions, and colour reserved for listing state so it always means something.',
     },
-    outcome: 'The product launched while I was on the team. Since launch, more than 200 sellers have been onboarded and are using it to list their cards. Early feedback praised the accuracy of the AI extraction, the marketplace connection and how quickly new users get going.',
+    outcome: 'The product launched while I was on the team. Since launch, more than 20,000 users have been onboarded and are using it to list their cards. Early feedback praised the accuracy of the AI extraction, the marketplace connection and how quickly new users get going.',
     tests: [
       ['Sellers notice failed listings without hunting', 'Watch 5 sellers return after a batch with two failures'],
       ['Eligible sellers prefer signing in with eBay', 'Compare sign-in method choice over two weeks'],

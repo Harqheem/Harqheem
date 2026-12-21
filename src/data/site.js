@@ -33,5 +33,5 @@ export const principles = [
   ['Design the hard day first', 'The declined card, the missed courier, the offline save. If those screens are good, the happy path takes care of itself.'],
   ['Colour has to mean something', 'Most of my interfaces are quiet on purpose, so the one colour that matters is impossible to miss.'],
   ['Write the interface', 'Labels, errors and empty states are design. I write them as I draw, in plain words.'],
-  ['Show what I would test', 'Every case study here ends with what I would measure next, because a design is a hypothesis until real people use it.'],
+  ['Ship, then listen', 'A screen is a best guess until people use it. Every case study ends with what I would watch next and what would change my mind.'],
 ];
