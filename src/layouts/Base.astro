@@ -7,7 +7,7 @@ const { title = 'Akeem Saka · Product designer in Lagos', description = 'Akeem 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,14 +19,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta property="og:image" content={new URL(image, Astro.site)}>
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#373435">
-<script is:inline>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;if(t==='light')document.querySelector('meta[name="theme-color"]').setAttribute('content','#F5F5F5');}}catch(e){}</script>
+<meta name="theme-color" content="#FAF9F6">
+<script is:inline>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name="theme-color"]').setAttribute('content','#373435');}}catch(e){}</script>
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3NB2YHYVVS"></script>
 <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3NB2YHYVVS');</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Caveat:wght@400;700&family=Caveat+Brush&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&text=%E1%BA%B8%E1%BA%B9%E1%BB%8C%E1%BB%8D%E1%B9%A2%E1%B9%A3%CC%81%CC%80%CC%A3&display=swap">
 </head>
 <body>

@@ -1,41 +1,95 @@
 ---
-import { projects, img } from '../data/projects.js';
+import { projects } from '../data/projects.js';
+// Each spine is styled like the product it holds (from the Scrapbook design in Figma).
+const S = {
+  speedy:       { bg: '#2C2766', fg: '#FAF9F6', f: 'serif-b', w: 59, h: 440 },
+  consmmefs:    { bg: '#2A36B8', fg: '#FAF9F6', f: 'caps', w: 51, h: 402 },
+  rideon:       { bg: '#5B5BE0', fg: '#FAF9F6', f: 'hand', w: 67, h: 468 },
+  escrowbridge: { bg: '#D3EBDF', fg: '#1D5B45', f: 'mono', w: 47, h: 384, r: -1.5, edge: true },
+  haske:        { bg: '#EF8A3C', fg: '#1B1815', f: 'serif-i', w: 57, h: 420 },
+  tirela:       { bg: '#4A2040', fg: '#FAF9F6', f: 'serif-b', w: 65, h: 456 },
+  kanti:        { bg: '#E9B949', fg: '#1B1815', f: 'hand', w: 49, h: 394, r: 1.2 },
+  quad:         { bg: '#1E211E', fg: '#CBEA6A', f: 'caps', w: 61, h: 436 },
+  egbe:         { bg: '#2F66DA', fg: '#FAF9F6', f: 'serif-b', w: 53, h: 410 },
+  ledgerly:     { bg: '#2D6A4F', fg: '#FAF9F6', f: 'serif-i', w: 63, h: 462 },
+  orgi:         { bg: '#6F93F2', fg: '#1B1815', f: 'mono', w: 45, h: 376, r: -1 },
+  pitchpulse:   { bg: '#0F1913', fg: '#4BD97B', f: 'caps', w: 67, h: 446 },
+  kawo:         { bg: '#DAD5C9', fg: '#1B1815', f: 'hand', w: 51, h: 404, r: 1.5, edge: true },
+  sobo:         { bg: '#B0306A', fg: '#FAF9F6', f: 'serif-i', w: 57, h: 432 },
+  ikoko:        { bg: '#B2472B', fg: '#FAF9F6', f: 'serif-b', w: 55, h: 418 },
+  salient:      { bg: '#17120E', fg: '#F0A23B', f: 'caps', w: 69, h: 452 },
+};
+const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
 ---
-<section class="shelf" aria-labelledby="shelf-h">
-  <h2 id="shelf-h" class="sr">Every project</h2>
-  <ol class="spines">
-    {projects.map((p) => (
-      <li>
-        <a href={`/work/${p.slug}/`} class="spine">
-          <span class="n mono">{p.n}</span>
-          <span class="name">{p.short || p.name}</span>
-          <span class="cover" aria-hidden="true"><img src={img(p, p.cover, true)} alt="" loading="lazy" width="1200" height="900"></span>
-          <span class="sr">: {p.title}</span>
-        </a>
-      </li>
-    ))}
-  </ol>
-  <p class="hint mono" aria-hidden="true"><span class="h-desk">Hover or tab along the shelf</span><span class="h-touch">Swipe along the shelf</span> · {projects.length} of 50+ projects</p>
-</section>
+<div class="shelf">
+  <div class="scroller" tabindex="0" role="region" aria-label="The shelf: all sixteen projects">
+    <div class="stage">
+      <img class="cut ball" src="/cut/ball.webp" alt="" width="320" height="313" loading="lazy">
+      <ol class="spines">
+        {projects.map((p, i) => { const s = S[p.slug]; return (
+          <li style={`--w:${s.w}px;--h:${s.h}px;--r:${s.r || 0}deg`} class={i === 0 ? 'out' : ''}>
+            <a class={`spine f-${s.f} ${s.edge ? 'edge' : ''}`} href={`/work/${p.slug}/`} style={`--bg:${s.bg};--fg:${s.fg}`}>
+              <span class="lab mono">{p.n}</span>
+              <span class="nm">{label(p)}</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="sr">: {p.title}</span>
+            </a>
+          </li>
+        ); })}
+      </ol>
+      <img class="cut can" src="/cut/can.webp" alt="" width="300" height="579" loading="lazy">
+      <svg class="plank" viewBox="0 0 1248 10" preserveAspectRatio="none" aria-hidden="true"><path class="pen" style="stroke:var(--ink)" stroke-width="4" d="M2 4.9C200 2.9 420 6.9 640 3.9s400 3 606 0"/></svg>
+      <p class="hand start" aria-hidden="true">start here!</p>
+      <svg class="arr a-start" viewBox="0 0 40 56" aria-hidden="true"><path class="pen" stroke-width="2.5" d="M8 4c10 14 16 30 14 48m0 0L12 42m10 10 10-12"/></svg>
+      {[['money that has<br>to arrive', 4], ['facts, not<br>WhatsApp', 9], ['throw a pot<br>in 3D!', 15]].map(([t, n], k) => (
+        <div class={`under u${k}`} aria-hidden="true">
+          <svg viewBox="0 0 30 46"><path class="pen" stroke-width="2.5" d="M16 44c-4-14-4-28-1-40m0 0L6 14m9-10 9 10"/></svg>
+          <p class="hand" set:html={t}></p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="caps">
+    <p class="cap">Fig. 2 — The shelf. 16 picked from 50+ projects, newest on the left.</p>
+    <p class="cap"><span class="h-desk">Hover a spine to pull it out</span><span class="h-touch">Swipe along the shelf, tap a spine to open it</span></p>
+  </div>
+</div>
 <style>
-  .shelf{padding:8px 0 0}
-  .spines{list-style:none;display:flex;gap:8px;height:480px;padding:0 var(--gut);max-width:calc(var(--wrap));margin:0 auto;overflow-x:auto;scrollbar-width:none}
-  .spines::-webkit-scrollbar{display:none}
-  .spines li{flex:1 1 0;min-width:54px;transition:flex .5s cubic-bezier(.2,.7,.2,1)}
-  .spines li:has(.spine:hover),.spines li:has(.spine:focus-visible){flex:0 0 480px}
-  .spine{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;width:100%;color:var(--ink);text-decoration:none;border-radius:10px;padding:16px 0;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .3s}
-  .spine:hover,.spine:focus-visible{background:var(--well)}
-  .spine:focus-visible{outline-offset:4px}
-  .n{font-size:13px}
-  .name{font-family:var(--display);font-weight:600;letter-spacing:-.02em;writing-mode:vertical-rl;transform:rotate(180deg);font-size:28px;line-height:1;white-space:nowrap;flex:1;display:flex;align-items:center;padding:14px 0 4px}
-  .cover{position:absolute;left:64px;top:14px;bottom:14px;right:14px;border-radius:6px;overflow:hidden;opacity:0;transition:opacity .35s .1s}
-  .cover img{width:100%;height:100%;object-fit:cover}
-  .spine:hover .cover,.spine:focus-visible .cover{opacity:1}
-  .spine:hover,.spine:focus-visible{align-items:flex-start;padding-left:16px}
-  .spine:hover .name,.spine:focus-visible .name{width:30px}
+  .shelf{position:relative}
+  .scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:150px 0 170px;margin:-150px 0 0}
+  .scroller:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .stage{position:relative;width:1248px;margin:0 auto;height:640px;display:flex;align-items:flex-end;gap:4px;padding:0 0 0 0}
+  .ball{width:120px;height:auto;margin-bottom:6px;flex:none}
+  .can{width:104px;height:auto;margin-bottom:6px;flex:none;margin-left:4px}
+  .spines{list-style:none;display:flex;align-items:flex-end;gap:4px;height:100%;padding-bottom:6px}
+  .spines li{width:var(--w);height:var(--h);transform:rotate(var(--r));transform-origin:bottom center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .spines li.out{transform:translateY(-34px) rotate(var(--r))}
+  .spines li:hover,.spines li:focus-within{transform:translateY(-34px) rotate(0)}
+  .spines li.out .spine{box-shadow:0 20px 20px rgba(26,20,13,.25)}
+  .spine{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;padding:12px 0 16px;border-radius:3px;background:var(--bg);color:var(--fg);text-decoration:none;position:relative;box-shadow:inset -3px 0 0 rgba(0,0,0,.12),inset 3px 0 0 rgba(255,255,255,.08)}
+  .spine.edge{box-shadow:inset 0 0 0 1px #1B1815}
+  .lab{background:#fff;color:#1B1815;border-radius:2px;padding:3px 5px;font-size:12px;line-height:1.2}
+  .nm{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1;flex:1;display:flex;align-items:center;justify-content:center}
+  .f-serif-b .nm{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.02em}
+  .f-serif-i .nm{font-family:var(--serif);font-style:italic;font-size:32px;letter-spacing:-.02em}
+  .f-hand .nm{font-family:var(--hand);font-weight:700;font-size:38px}
+  .f-caps .nm{font-family:var(--text);font-weight:600;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+  .f-mono .nm{font-family:var(--mono);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .dot{width:6px;height:6px;border-radius:3px;background:currentColor;opacity:.7}
+  .spine:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+  .plank{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:10px}
+  .start{position:absolute;left:114px;top:4px;font-size:32px;transform:rotate(4deg)}
+  .arr{position:absolute;width:40px;height:56px;overflow:visible}
+  .a-start{left:154px;top:42px}
+  .under{position:absolute;top:calc(100% + 16px);display:flex;flex-direction:column;align-items:flex-start}
+  .under svg{width:30px;height:46px;overflow:visible;margin-left:24px}
+  .under p{font-size:32px;line-height:1;margin-top:4px}
+  .u0{left:327px}.u0 p{transform:rotate(-3deg)}
+  .u1{left:642px}.u1 p{transform:rotate(2deg)}
+  .u2{left:1020px}.u2 p{transform:rotate(-4deg)}
+  .caps{display:flex;justify-content:space-between;gap:24px;margin-top:0}
   .h-touch{display:none}
   @media (hover:none){.h-desk{display:none}.h-touch{display:inline}}
-  .hint{max-width:var(--wrap);margin:14px auto 0;padding:0 var(--gut);color:var(--ink-3)}
-  @media (max-width:760px){.spines{height:380px}.spines li{flex:0 0 56px}.spines li:has(.spine:hover),.spines li:has(.spine:focus-visible){flex:0 0 300px}.name{font-size:24px}}
-  @media (hover:none){.cover{display:none}.spines li:has(.spine:hover){flex:0 0 56px}}
+  @media (max-width:1300px){.stage{margin:0}}
+  @media (max-width:860px){.under,.start,.a-start{display:none}.caps{margin-top:0;flex-direction:column;gap:6px}.stage{height:560px}.scroller{padding-bottom:32px}}
 </style>

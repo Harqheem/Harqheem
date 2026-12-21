@@ -2,66 +2,261 @@
 import Base from '../layouts/Base.astro';
 import Shelf from '../components/Shelf.astro';
 import Card from '../components/Card.astro';
-import { projects } from '../data/projects.js';
-import { principles, me } from '../data/site.js';
+import { projects, img } from '../data/projects.js';
+import { principles } from '../data/site.js';
+const by = (s) => projects.find((p) => p.slug === s);
+const speedy = by('speedy'), haske = by('haske'), kanti = by('kanti');
+const pinned = [['consmmefs', -3, 0], ['rideon', 2, 14], ['escrowbridge', -2, 0]];
+const notes = { 0: '20,000+ users!', 8: 'no more WhatsApp', 9: 'works offline', 14: 'with a kiln' };
+const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, i, true)} 1200w, ${img(p, i)} 2400w` });
 ---
 <Base>
-  <section class="hero wrap">
-    <div class="tops"><p class="eyebrow">Akeem Saka (Harqheem) · Product designer · Lagos</p><p class="eyebrow avail"><span aria-hidden="true"></span>Open to work</p></div>
-    <h1 class="display">Complex products, made obvious.</h1>
-    <div class="sub">
-      <p class="intro">I design web and mobile products where the details carry real weight: money that has to arrive, cards that have to list, applications that can't get lost.</p>
-      <dl class="facts">
-        <div><dt class="mono">Now</dt><dd>Product Designer, Demlinks Technologies</dd></div>
-        <div><dt class="mono">Before</dt><dd>Product Designer, Speedy Card Lister AI. 20,000+ users onboarded since launch</dd></div>
-      </dl>
-      <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="/about/#contact">Get in touch</a></div>
+  <!-- Hero -->
+  <section class="wrap hero" aria-labelledby="hl">
+    <div class="hz">
+      <p class="hand greet">hello, I’m Akeem —</p>
+      <h1 class="serif hl" id="hl">Complex products,<br><span class="l2">made <span class="ob"><em>obvious.</em><svg class="loop" viewBox="0 0 517 152" aria-hidden="true"><path class="pen" stroke-width="3" d="M62.4 45.5C155.4 6 424.3 4.4 491.5 54.6c20.7 54.7-129.3 92.7-274 89.7C62.4 141.2 10.7 103.2 31.3 66.8 52 33.3 165.8 10.5 310.5 9"/></svg></span><span class="hand n-job" aria-hidden="true">← the whole job</span></span></h1>
+      <img class="cut tcard" src="/cut/card.webp" alt="" width="520" height="741">
+      <p class="hand n-card" aria-hidden="true">from a photo of this…<br>…to a live listing</p>
+
+      <div class="lower">
+        <div class="left">
+          <p class="intro">I design web and mobile products where the details carry real weight: money that has to arrive, cards that have to list, applications that can’t get lost.</p>
+          <div class="acts"><a class="btn" href="#shelf">See the work ↓</a><a class="ulink" href="#contact">Get in touch</a></div>
+          <div class="now paper card" style="transform:rotate(-3deg)">
+            <span class="tape" style="left:38%;top:-14px;transform:rotate(4deg)"></span>
+            <span class="rule-red"></span>
+            <p class="hand lbl">currently</p>
+            <p>Product Designer, Demlinks Technologies</p>
+            <p class="hand lbl">before</p>
+            <p>Product Designer, Speedy Card Lister AI. 20,000+ users onboarded since launch</p>
+          </div>
+        </div>
+        <div class="collage" aria-hidden="true">
+          <span class="tape t1"></span>
+          <a class="paper print p-speedy tilt" href="/work/speedy/" tabindex="-1"><img {...src(speedy, 1)} sizes="(max-width:760px) 90vw, 480px" alt="" width="1200" height="900"></a>
+          <span class="tape t2"></span>
+          <a class="paper print p-haske tilt" href="/work/haske/" tabindex="-1"><img {...src(haske, haske.cover)} sizes="(max-width:760px) 60vw, 320px" alt="" width="1200" height="900"></a>
+          <img class="cut pot" src="/cut/pot.webp" alt="" width="600" height="600" loading="lazy">
+          <div class="sticker"><span>open to<br>work!</span></div>
+          <p class="hand n-haske">speaks in hours,<br>not percentages ↓</p>
+        </div>
+      </div>
+      <p class="cap fig1">Fig. 1 — Bits of four projects, pinned up. Sixteen favourites are on the shelf below.</p>
     </div>
   </section>
 
-  <Shelf />
+  <!-- Shelf -->
+  <section class="wrap sec" id="shelf" aria-labelledby="shelf-t">
+    <header class="head">
+      <div><p class="kicker">the shelf ↓</p><h2 class="title" id="shelf-t">Sixteen products, <em>one shelf.</em></h2></div>
+      <p class="intro">Every spine is a product, coloured by the product itself. Pull one out and it opens into the full story: the problem, the decisions and the screens.</p>
+    </header>
+    <Shelf />
+  </section>
 
-  <section id="work" class="wrap block">
-    <header class="head split"><div><p class="eyebrow">01 · Selected work</p><h2 class="display">Products, end to end</h2></div>
-      <p class="note">Sixteen picked from more than fifty projects: web apps, mobile apps and sites across fintech, education, mobility, health, climate and commerce. Each one opens into the full story: the problem, the decisions and the screens.</p></header>
-    <div class="grid-work">
-      <Card p={projects[0]} size="lg" />
-      {projects.slice(1).map((p) => <Card p={p} />)}
+  <!-- Pinned up -->
+  <section class="wrap sec" aria-labelledby="pin-t">
+    <header class="head">
+      <div><p class="kicker">pinned up ↓</p><h2 class="title" id="pin-t">Four projects, <em>up close.</em></h2></div>
+      <p class="hand n-twelve" aria-hidden="true">(the other twelve are in<br>the notebook further down)</p>
+    </header>
+    <div class="board">
+      <span class="tape b-t1"></span><span class="tape b-t2"></span>
+      <a class="paper print b-print" href="/work/speedy/" aria-label="Speedy Card Lister AI dashboard"><img {...src(speedy, 1, false)} sizes="(max-width:760px) 100vw, 790px" alt={speedy.alts[0]} width="2400" height="1800" loading="lazy"></a>
+      <svg class="b-loop" viewBox="0 0 270 110" aria-hidden="true"><path class="pen" stroke-width="3" d="M32.5 33.4C81 4.8 221.5 3.7 256.6 40c10.8 39.6-67.5 67.1-143.1 64.9C32.5 102.7 5.5 75.2 16.3 48.8 27 24.6 86.5 8.1 162 7"/></svg>
+      <svg class="b-arr" viewBox="0 0 60 90" aria-hidden="true"><path class="pen" stroke-width="2.5" d="M30 86C22 60 22 34 34 6m0 0L22 18m12-12 10 14"/></svg>
+      <p class="hand b-note" aria-hidden="true">upload comes first —<br>the main job moved into<br>the very first panel</p>
+      <span class="tape b-t3"></span>
+      <div class="paper card b-card" style="transform:rotate(2deg)">
+        <span class="rule-red"></span>
+        <p class="mono meta">01 · AI · Marketplace tooling · Web app</p>
+        <h3 class="serif bc-t">Speedy Card Lister AI</h3>
+        <p class="bc-s">From a photo of a sports card to a live listing</p>
+        <dl class="facts">
+          <div><dt class="hand">Role</dt><dd>Product Designer</dd></div>
+          <div><dt class="hand">When</dt><dd>Oct 2024 – May 2026</dd></div>
+          <div><dt class="hand">Outcome</dt><dd>20,000+ users onboarded since launch</dd></div>
+        </dl>
+        <a class="btn sm" href="/work/speedy/">Read the case study →</a>
+      </div>
+      <div class="sticky b-sticky" style="transform:rotate(-4deg)" aria-hidden="true"><p class="hand">the AI suggests,<br>the seller confirms.<br>everything stays<br>editable.</p></div>
+    </div>
+    <div class="pins">
+      <img class="cut lock" src="/cut/lock.webp" alt="" width="320" height="500" loading="lazy">
+      {pinned.map(([s, r, y]) => <div style={`margin-top:${y}px`}><Card p={by(s)} r={r} /></div>)}
+      <img class="cut bike" src="/cut/bike.webp" alt="" width="540" height="335" loading="lazy">
     </div>
   </section>
 
-  <section class="wrap block">
-    <header class="head"><p class="eyebrow">02 · How I work</p><h2 class="display">Four habits</h2></header>
-    <ol class="principles">{principles.map(([t, d], i) => <li><span class="mono">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  <!-- Notebook -->
+  <section class="wrap sec" aria-labelledby="nb-t">
+    <header class="head nb-head">
+      <div><p class="kicker">the notebook ↓</p><h2 class="title" id="nb-t">Sixteen picks, <em>written down.</em></h2></div>
+      <div class="nb-intro">
+        <p class="intro">Every project listed the same way: what it does and where it lives. Pick a line to open it.</p>
+        <a class="paper print nb-kanti" href="/work/kanti/" tabindex="-1" aria-hidden="true" style="transform:rotate(6deg)"><span class="tape" style="left:30%;top:-14px;width:80px"></span><img src={img(kanti, kanti.cover, true)} alt="" width="1200" height="900" loading="lazy"></a>
+      </div>
+    </header>
+    <div class="nb paper">
+      <span class="holes" aria-hidden="true">{Array.from({ length: 7 }).map(() => <i></i>)}</span>
+      <div class="nb-top"><p class="hand nb-title">A few things I’ve designed</p><p class="cap">Lagos · 16 of 50+</p></div>
+      <ol class="rows">
+        {projects.map((p, i) => (
+          <li>
+            <a href={`/work/${p.slug}/`}>
+              <span class="hand no">{i + 1}.</span>
+              <span class="serif nm">{p.name}</span>
+              <span class="what">{p.title}</span>
+              <span class="mono fs">{p.tags.slice(0, 3).join(' · ')}</span>
+            </a>
+            {notes[i] && <span class="mnote" aria-hidden="true"><svg viewBox="0 0 40 20"><path class="pen" stroke-width="2.5" d="M38 10c-10-2-22-1-34 0m0 0 8-7m-8 7 8 7"/></svg><span class="hand">{notes[i]}</span></span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Habits -->
+  <section class="wrap sec" aria-labelledby="hb-t">
+    <header class="head">
+      <div><p class="kicker">stuck above my desk ↓</p><h2 class="title" id="hb-t">How I work, <em>in four habits.</em></h2></div>
+    </header>
+    <ol class="habits">
+      {principles.map(([t, d], i) => (
+        <li class="paper card" style={`transform:rotate(${[-2.5, 1.8, -1.5, 2.4][i]}deg);margin-top:${[0, 18, 4, 24][i]}px`}>
+          <span class="tape" style="left:35%;top:-14px;width:84px;height:26px"></span>
+          <span class="rule-red"></span>
+          <p class="hand hn">habit no. {i + 1}</p>
+          <h3 class="hand ht">{t}</h3>
+          <p class="hd">{d}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 </Base>
 <style>
-  .hero{padding:64px var(--gut) 72px}
-  .tops{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .avail{display:flex;align-items:center;gap:8px}
-  .avail span{width:8px;height:8px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 4px var(--rule)}
-  h1{font-size:clamp(60px,12.2vw,196px);line-height:.9;letter-spacing:-.045em;max-width:9.5ch;margin-top:36px}
-  .sub{display:grid;grid-template-columns:1.2fr 1fr auto;gap:32px 56px;align-items:end;margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
-  .intro{font-size:21px;line-height:1.5;color:var(--ink-2);max-width:34ch}
-  .facts{display:grid;gap:14px}
-  .facts dt{color:var(--ink-3);margin-bottom:2px}
-  .facts dd{font-size:16px;line-height:1.45}
-  .cta{display:flex;gap:12px;flex-wrap:wrap}
-  @media (max-width:1000px){.sub{grid-template-columns:1fr 1fr}.cta{grid-column:1/-1}}
-  @media (max-width:640px){.sub{grid-template-columns:1fr}}
-  .block{padding-top:120px}
-  .head{margin-bottom:40px}
-  .head h2{font-size:clamp(36px,4.6vw,60px);margin-top:12px}
-  .split{display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between;align-items:flex-end}
-  .note{max-width:460px;color:var(--ink-2)}
-  .grid-work{display:grid;grid-template-columns:1fr 1fr;gap:64px 32px}
-  .grid-work > :global(:first-child){grid-column:1/-1}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-  .grid.three{grid-template-columns:repeat(3,1fr)}
-  .principles{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--rule);padding-top:32px}
-  .principles h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:28px;line-height:1.1;margin:12px 0 10px}
-  .principles p{color:var(--ink-2);font-size:16px}
-  .principles .mono{color:var(--ink-3)}
-  @media (max-width:1000px){.principles{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr}}
-  @media (max-width:700px){.grid,.grid-work,.grid.three,.principles{grid-template-columns:1fr}.hero{padding-top:40px}.block{padding-top:88px}}
+  /* Hero: positions follow the Figma frame, scaled with the container */
+  .hero{padding-top:clamp(24px,4vw,56px)}
+  .hz{position:relative;container-type:inline-size}
+  .greet{font-size:max(30px,3.85cqw);transform:rotate(3deg);transform-origin:left;margin-left:.3cqw}
+  .hl{font-size:13.2cqw;line-height:.94;letter-spacing:-.04em;margin-top:.6cqw;margin-left:-.7cqw;position:relative;z-index:1}
+  .l2{position:relative;display:inline-block}
+  .ob{position:relative;display:inline-block}
+  .ob em{font-style:italic}
+  .loop{position:absolute;left:-12%;top:-4%;width:124%;height:112%;overflow:visible;pointer-events:none}
+  .n-job{position:absolute;left:calc(100% + 1.6cqw);top:38%;font-size:3.2cqw;white-space:nowrap;transform:rotate(-4deg);letter-spacing:0}
+  .tcard{position:absolute;right:-4cqw;top:-2.4cqw;width:15.7cqw;transform:rotate(8deg)}
+  .n-card{position:absolute;right:-3cqw;top:28cqw;font-size:max(20px,2.56cqw);transform:rotate(-3deg);text-align:right}
+  .lower{position:relative;min-height:52cqw;margin-top:8.5cqw}
+  .left{width:43.3cqw;position:relative;z-index:2}
+  .intro{max-width:540px}
+  .hero .intro{font-size:max(18px,1.76cqw);line-height:1.5}
+  .acts{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}
+  .now{width:min(380px,30.4cqw);margin-top:9cqw;margin-left:1cqw}
+  .now p{font-size:15px;line-height:1.45}
+  .now .lbl{font-weight:700;font-size:34px;line-height:1.1;margin:6px 0 4px}
+  .now .lbl:first-of-type{margin-top:0;margin-bottom:14px}
+  .collage{position:absolute;inset:0}
+  .collage > *{position:absolute}
+  .t1{left:64.8cqw;top:2.2cqw;transform:rotate(-3deg)}
+  .p-speedy{left:51.6cqw;top:3.2cqw;width:38.8cqw;transform:rotate(3deg)}
+  .p-haske{left:78cqw;top:29.8cqw;width:25.2cqw;transform:rotate(-5deg)}
+  .t2{left:78.6cqw;top:29cqw;width:90px;transform:rotate(-38deg)}
+  .pot{left:51.4cqw;top:32cqw;width:18.4cqw}
+  .sticker{left:46.2cqw;top:0;width:10.6cqw;aspect-ratio:1;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;transform:rotate(-12deg);box-shadow:var(--shadow);z-index:3}
+  .sticker span{font-family:var(--brush);font-size:max(20px,2.56cqw);line-height:.95;text-align:center}
+  .n-haske{left:91.4cqw;top:16.6cqw;font-size:max(20px,2.4cqw);transform:rotate(-6deg);white-space:nowrap}
+  .fig1{margin-top:3cqw}
+
+  /* Pinned board */
+  .n-twelve{font-size:32px;transform:rotate(-3deg);justify-self:end;text-align:right}
+  .board{position:relative;container-type:inline-size;height:64cqw}
+  .board > *{position:absolute}
+  .b-print{left:0;top:3.2cqw;width:63.1cqw;transform:rotate(-1.5deg)}
+  .b-t1{left:-2.4cqw;top:4cqw;width:130px;transform:rotate(-35deg)}
+  .b-t2{left:58.1cqw;top:6.6cqw;width:130px;transform:rotate(32deg)}
+  .b-loop{left:18.3cqw;top:25.5cqw;width:21.6cqw;overflow:visible;transform:rotate(-1.5deg);pointer-events:none;z-index:2}
+  .b-arr{left:28.8cqw;top:44.9cqw;width:4.8cqw;overflow:visible;z-index:2}
+  .b-note{left:24cqw;top:53cqw;font-size:max(22px,2.72cqw);transform:rotate(-2deg)}
+  .b-card{left:66.5cqw;top:4.8cqw;width:32.9cqw;padding:2.1cqw 2.6cqw 2.4cqw}
+  .b-t3{left:78.5cqw;top:3.6cqw;width:100px;transform:rotate(-4deg)}
+  .meta{font-size:12px;color:var(--ink-2)}
+  .bc-t{font-size:max(28px,3.37cqw);line-height:1.05;margin-top:18px}
+  .bc-s{font-size:17px;margin-top:12px;line-height:1.45}
+  .facts{margin:18px 0 22px;display:grid;gap:8px}
+  .facts div{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline}
+  .facts dt{font-size:24px}
+  .facts dd{font-size:15px}
+  .btn.sm{height:44px;font-size:15px;padding:0 20px}
+  .b-sticky{left:72.1cqw;top:40cqw;width:20cqw}
+  .b-sticky p{font-size:max(22px,2.56cqw);line-height:1.06;color:#1B1815}
+  .pins{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.2vw,40px);margin-top:clamp(64px,7vw,120px);padding-top:40px}
+  .lock{position:absolute;right:-4%;top:-40px;width:clamp(70px,9.6vw,120px);transform:rotate(12deg);z-index:2}
+  .bike{position:absolute;left:52%;bottom:-150px;width:clamp(110px,16vw,200px);transform:rotate(-4deg)}
+
+  /* Notebook */
+  .nb-intro{position:relative}
+  .nb-kanti{position:absolute;right:0;top:calc(100% + 8px);width:200px;padding:8px;z-index:3}
+  .nb{border-radius:6px;padding:40px 40px 56px 128px;max-width:1040px;position:relative}
+  .nb::before{content:"";position:absolute;left:96px;top:0;bottom:0;width:2px;background:var(--pen);opacity:.6}
+  .holes{position:absolute;left:34px;top:40px;bottom:40px;display:flex;flex-direction:column;justify-content:space-between}
+  .holes i{width:18px;height:18px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+  .nb-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:18px}
+  .nb-title{font-size:clamp(38px,4.4vw,56px);color:#1B1815}
+  .rows{list-style:none}
+  .rows li{position:relative;border-bottom:1.5px solid var(--rule-blue)}
+  .rows a{display:grid;grid-template-columns:44px minmax(0,286px) minmax(0,1fr) 176px;gap:20px;align-items:center;padding:16px 0;text-decoration:none}
+  .rows a:hover .nm{color:var(--pen)}
+  .no{font-weight:700;font-size:30px}
+  .nm{font-size:26px;letter-spacing:-.02em;line-height:1.15}
+  .what{font-size:16px;line-height:1.4}
+  .fs{font-size:12px;color:var(--ink-2);line-height:1.35}
+  .mnote{position:absolute;left:calc(100% + 72px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;width:200px}
+  .mnote svg{width:40px;height:20px;overflow:visible;flex:none}
+  .mnote .hand{font-size:28px;color:var(--pen)}
+
+  /* Habits */
+  .habits{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+  .habits .card{padding:18px 24px 30px}
+  .hn{font-size:26px}
+  .ht{font-weight:700;font-size:40px;line-height:.95;color:#1B1815;margin-top:30px}
+  .hd{font-size:15px;line-height:1.55;margin-top:14px}
+
+  @media (max-width:1180px){.mnote{display:none}.nb{max-width:none}}
+  @media (max-width:1000px){.habits{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}}
+  @media (max-width:860px){
+    .tcard,.n-card,.n-job,.n-haske,.p-haske,.t2{display:none}
+    .greet{font-size:30px}
+    .hl{font-size:clamp(52px,14.6vw,110px);margin-top:10px}
+    .lower{min-height:0;margin-top:36px}
+    .left{width:auto}
+    .now{width:min(380px,92%);margin-top:56px}
+    .collage{position:relative;inset:auto;height:86vw;margin-top:64px}
+    .p-speedy{left:2%;top:10%;width:92%;transform:rotate(2deg)}
+    .t1{left:40%;top:7%}
+    .sticker{left:-2%;top:0;width:96px}
+    .sticker span{font-size:22px}
+    .pot{left:auto;right:0;top:auto;bottom:0;width:36%}
+    .fig1{margin-top:24px}
+    .board{height:auto;display:flex;flex-direction:column;gap:40px}
+    .board > *{position:relative;left:auto!important;top:auto!important}
+    .b-t1,.b-t2,.b-t3,.b-loop,.b-arr{display:none}
+    .b-print{width:100%}
+    .b-note{font-size:26px;margin-top:-8px}
+    .b-card{width:100%;padding:22px 24px 26px}
+    .b-sticky{width:80%;align-self:flex-end}
+    .pins{grid-template-columns:1fr;gap:72px}
+    .bike{position:relative;left:auto;bottom:auto;margin:0 auto}
+    .lock{top:-50px;right:0}
+    .n-twelve{justify-self:start;text-align:left}
+    .nb-kanti{display:none}
+    .nb{padding:28px 20px 36px 56px}
+    .nb::before{left:40px}
+    .holes{left:12px}
+    .holes i{width:14px;height:14px}
+    .rows a{grid-template-columns:34px 1fr;gap:4px 10px;padding:14px 0}
+    .rows .what,.rows .fs{grid-column:2}
+    .habits{grid-template-columns:1fr;gap:56px}
+  }
 </style>

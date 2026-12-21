@@ -1,43 +1,81 @@
-/* Themes: dark (default, the charcoal from the logo) and light. The toggle in the nav sets data-theme on <html>. */
-:root,[data-theme="dark"]{
-  --paper:#373435; --paper-2:#302D2E; --card:transparent;
-  --ink:#FFFFFF; --ink-2:#ECE9E6; --ink-3:#C7C2BD;
-  --rule:rgba(255,255,255,.16); --line:rgba(255,255,255,.5); --well:rgba(0,0,0,.16);
-  --primary:#FFFFFF; --on-primary:#141313;
-  color-scheme:dark;
-}
-[data-theme="light"]{
-  --paper:#F5F5F5; --paper-2:#EBEBEB; --card:transparent;
-  --ink:#1A1919; --ink-2:#3B3839; --ink-3:#5F5B5C;
-  --rule:rgba(0,0,0,.12); --line:rgba(0,0,0,.45); --well:rgba(0,0,0,.04);
-  --primary:#0E0E0E; --on-primary:#FFFFFF;
+/* Scrapbook. Light is the default: a soft paper page. Dark puts the same notes on the charcoal from the logo.
+   Paper things (cards, prints, notes) stay paper in both modes; .paper resets the ink tokens inside them. */
+:root,[data-theme="light"]{
+  --paper:#FAF9F6; --ink:#1B1815; --ink-2:#5E574E; --pen:#C8423B;
+  --line:rgba(27,24,21,.14); --line-2:rgba(27,24,21,.55);
+  --primary:#1B1815; --on-primary:#FAF9F6;
+  --card:#FFFFFF; --shadow:0 1px 2px rgba(26,20,13,.10),0 12px 26px rgba(26,20,13,.16);
+  --cut-shadow:drop-shadow(4px 16px 14px rgba(26,20,13,.22));
   color-scheme:light;
 }
+[data-theme="dark"]{
+  --paper:#373435; --ink:#FFFFFF; --ink-2:#D6D1CC; --pen:#F2948A;
+  --line:rgba(255,255,255,.18); --line-2:rgba(255,255,255,.6);
+  --primary:#FFFFFF; --on-primary:#2A2728;
+  --card:#FFFDF7; --shadow:0 1px 2px rgba(0,0,0,.28),0 16px 32px rgba(0,0,0,.34);
+  --cut-shadow:drop-shadow(4px 16px 16px rgba(0,0,0,.4));
+  color-scheme:dark;
+}
 :root{
-  --display:'Funnel Display','Manrope',system-ui,sans-serif; --text:'Geist','Manrope',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
-  --wrap:1320px; --gut:clamp(20px,4vw,56px);
+  --card-ink:#1B1815; --card-ink-2:#5E574E; --card-pen:#C8423B;
+  --rule-blue:#C9DAE8; --tape:rgba(230,216,180,.82); --sticky:#F6E59C;
+  --serif:'Fraunces',Georgia,serif; --text:'Geist','Manrope',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --hand:'Caveat','Comic Sans MS',cursive; --brush:'Caveat Brush','Caveat',cursive;
+  --wrap:1248px; --gut:clamp(20px,5vw,96px);
+  --sec:clamp(140px,16vw,240px); /* breathing space between sections */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--paper)}
-body,.nav{transition:background-color .25s,color .25s}
-/* Logo: white H in dark mode, red H with its charcoal shadow in light mode */
-.lg-light{display:none}[data-theme="light"] .lg-light{display:block}[data-theme="light"] .lg-dark{display:none}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body,.mast{transition:background-color .25s,color .25s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:var(--ink);color:var(--paper)}
+::selection{background:var(--pen);color:#fff}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
-.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.display{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:.98}
+.wrap{max-width:calc(var(--wrap) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut)}
+.sec{padding-top:var(--sec)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:99}
 .skip:focus{left:8px}
-.rule{border:0;border-top:1px solid var(--rule)}
-.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:26px;background:var(--primary);color:var(--on-primary);text-decoration:none;font-weight:600;font-size:16px;transition:transform .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line)}
-.link:hover{text-decoration-color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Logo: white H in dark mode, red H with its charcoal shadow in light mode */
+.lg-dark{display:none}[data-theme="dark"] .lg-dark{display:block}[data-theme="dark"] .lg-light{display:none}
+
+/* Type */
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1;font-optical-sizing:auto}
+.serif em,.serif i{font-style:italic}
+.hand{font-family:var(--hand);font-weight:400;color:var(--pen);line-height:1}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.01em}
+.cap{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.kicker{display:inline-block;font-family:var(--hand);font-size:clamp(30px,3vw,40px);color:var(--pen);transform:rotate(2deg);transform-origin:left center;line-height:1.1}
+.title{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6vw,80px);line-height:1;letter-spacing:-.035em;margin-top:8px}
+.title em{font-style:italic}
+.intro{font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:48px;align-items:end;margin-bottom:clamp(64px,7vw,112px)}
+
+/* Paper things */
+.paper{--ink:var(--card-ink);--ink-2:var(--card-ink-2);--pen:var(--card-pen);--primary:#1B1815;--on-primary:#FAF9F6;--line:rgba(27,24,21,.14);--line-2:rgba(27,24,21,.55);
+  background:var(--card);color:var(--ink);box-shadow:var(--shadow);position:relative}
+.print{padding:clamp(8px,1vw,14px)}
+.print img{width:100%;height:auto;background:#eee}
+.card{padding:22px 28px 26px}
+.card .rule-red{position:absolute;left:0;right:0;top:58px;height:2px;background:var(--pen);opacity:.7}
+.tape{position:absolute;width:110px;height:30px;background:var(--tape);box-shadow:0 1px 1px rgba(0,0,0,.06);z-index:2;pointer-events:none}
+.sticky{background:var(--sticky);box-shadow:var(--shadow);padding:24px;--ink:#1B1815;color:#1B1815}
+.cut{filter:var(--cut-shadow);pointer-events:none;user-select:none}
+.tilt{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+a.tilt:hover,a:hover>.tilt{transform:rotate(0deg) translateY(-4px)!important}
+
+/* Actions */
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:var(--primary);color:var(--on-primary);text-decoration:none;font-weight:600;font-size:16px;transition:transform .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.ulink{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.ulink:hover{color:var(--pen)}
+.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line-2)}
+.link:hover{text-decoration-color:var(--ink)}
+.pen{fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:860px){
+  .head{grid-template-columns:1fr;gap:24px}
+}

@@ -1,29 +1,64 @@
 ---
-import Logo from './Logo.astro';
-import { links, me } from '../data/site.js';
-const year = new Date().getFullYear();
+import { me, links } from '../data/site.js';
+const social = links.filter(([t]) => ['LinkedIn', 'Dribbble', 'Behance', 'X'].includes(t));
+const call = links.find(([t]) => t === 'Book a call');
+const H = 'M113.116 86H133.429V163.519C162.446 165.663 192.042 170.071 224.086 192.56V86H247.514V278.52H227.202V222.461C201.893 194.371 169.636 188.267 136.544 185.132V278.52H113.116V86Z';
+const K = 'M308.413 278.515H279.369L264.735 256.226V215.25L308.413 278.515Z';
 ---
-<footer class="foot">
-  <div class="wrap">
-    <hr class="rule">
-    <div class="top">
-      <p class="display big">Have a product that needs a careful pair of hands?</p>
-      <Logo size={120} />
+<section class="wrap sec contact" id="contact" aria-labelledby="contact-t">
+  <div class="copy">
+    <p class="kicker">write to me ↓</p>
+    <h2 class="say serif" id="contact-t">Have a product that needs a <em>careful pair of hands?</em></h2>
+    <a class="mail serif" href={`mailto:${me.email}`}>{me.email}</a>
+    <div class="acts">
+      <a class="btn" href={call[1]} target="_blank" rel="noopener">Book a call →</a>
+      {social.map(([t, h]) => <a class="ulink" href={h} target="_blank" rel="me noopener">{t}</a>)}
     </div>
-    <div class="row">
-      <a class="btn" href={`mailto:${me.email}`}>{me.email}</a>
-      <ul>{links.slice(1).map(([t, h]) => <li><a class="link" href={h} rel="me noopener" target="_blank">{t}</a></li>)}</ul>
+  </div>
+  <div class="env-wrap" aria-hidden="true">
+    <div class="env">
+      <svg class="flap" viewBox="0 0 460 170" preserveAspectRatio="none"><path d="M2 2 230 150 458 2" fill="none" stroke="rgba(80,55,20,.35)" stroke-width="2"/></svg>
+      <div class="stamp"><svg viewBox="100 76 220 213" width="44" height="44"><path d={H} fill="#CA4343"/><path d={K} fill="#CA4343"/></svg><span>LAGOS</span></div>
+      <svg class="postmark" viewBox="0 0 150 90"><circle cx="60" cy="44" r="34" fill="none" stroke="#C8423B" stroke-width="2" opacity=".75"/><circle cx="60" cy="44" r="25" fill="none" stroke="#C8423B" stroke-width="1.5" opacity=".75"/><path d="M96 30c12-6 24 6 36 0M96 44c12-6 24 6 36 0M96 58c12-6 24 6 36 0" fill="none" stroke="#C8423B" stroke-width="2" opacity=".75"/></svg>
+      <p class="addr"><b>Akeem Saka</b><span>{me.email}</span><span>Lagos, Nigeria</span></p>
     </div>
-    <hr class="rule">
-    <div class="meta mono"><span>© {year} {me.name}</span><span>{me.city}</span></div>
+    <p class="hand note">my actual email,<br>written by hand</p>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <svg class="wave" viewBox="0 0 1248 16" preserveAspectRatio="none" aria-hidden="true"><path class="pen" style="stroke:var(--ink)" stroke-width="2" d="M2 8.5C40 2.5 80 14.5 120 8.5S200 2.5 240 8.5s80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 46 2 46 0"/></svg>
+  <div class="row">
+    <div class="cap"><span style="color:var(--ink)">© {new Date().getFullYear()} {me.name}</span><br>Lagos, Nigeria</div>
+    <p class="sig hand" aria-hidden="true">— Akeem</p>
+    <div class="top"><span class="hand">made by hand, mostly</span><a class="mono" href="#main">Back to the top ↑</a></div>
   </div>
 </footer>
 <style>
-  .foot{padding:0 0 40px;margin-top:140px}
-  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-top:80px}
-  .big{font-size:clamp(40px,6vw,88px);max-width:14ch}
-  .row{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;margin:48px 0 56px}
-  ul{list-style:none;display:flex;flex-wrap:wrap;gap:22px}
-  .meta{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;margin-top:24px;color:var(--ink-3)}
-  @media (max-width:700px){.top :global(svg){display:none}}
+  .contact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center}
+  .say{font-size:clamp(52px,6.6vw,96px);line-height:1;letter-spacing:-.035em;margin-top:20px}
+  .say em{font-style:italic}
+  .mail{display:inline-block;margin-top:36px;font-size:clamp(28px,3vw,44px);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .mail:hover{color:var(--pen)}
+  .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px}
+  .env-wrap{position:relative;padding:40px 0 90px}
+  .env{position:relative;aspect-ratio:460/300;background:#D8BE92;border-radius:4px;transform:rotate(-4deg);box-shadow:var(--shadow);color:#1B1815}
+  .flap{position:absolute;inset:0 0 auto 0;width:100%;height:57%}
+  .stamp{position:absolute;right:5%;top:7%;width:20%;aspect-ratio:92/112;background:#fff;border:2px dashed #B08F5C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform:rotate(4deg)}
+  .stamp svg{width:48%;height:auto}
+  .stamp span{font-family:var(--mono);font-size:12px;color:#5E574E}
+  .postmark{position:absolute;right:16%;top:12%;width:32%}
+  .addr{position:absolute;left:10%;bottom:12%;display:flex;flex-direction:column;font-family:var(--hand);font-size:clamp(22px,2.2vw,30px);line-height:1.2}
+  .addr b{font-size:1.2em}
+  .note{position:absolute;left:8%;bottom:0;font-size:30px;transform:rotate(-3deg)}
+  .foot{padding-top:var(--sec);padding-bottom:48px}
+  .wave{width:100%;height:16px;display:block}
+  .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin-top:36px}
+  .cap{line-height:1.7}
+  .sig{font-size:64px;font-weight:700;transform:rotate(-4deg)}
+  .top{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .top .hand{font-size:26px}
+  .top a{text-decoration:none}
+  .top a:hover{color:var(--pen)}
+  @media (max-width:860px){.contact{grid-template-columns:1fr}.env-wrap{max-width:420px}.row{grid-template-columns:1fr;justify-items:start}.top{align-items:flex-start}.sig{order:-1;font-size:52px}}
 </style>

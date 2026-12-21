@@ -535,6 +535,15 @@ export const projects = [
 ];
 
 export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
+
+// Handwritten captions used on polaroids and prints.
+export const hands = {
+  speedy: 'photo in, listing out', consmmefs: 'one portal for admissions', rideon: 'a ride, every weekday at 7',
+  escrowbridge: 'paid the moment work is approved', haske: 'hours, not percentages', tirela: 'gate to signature, one record',
+  kanti: 'many makers, one basket', quad: 'every student’s record', egbe: 'facts, not WhatsApp',
+  ledgerly: 'works without signal', orgi: 'next-day, even on bad days', pitchpulse: 'matchday, live',
+  kawo: 'quiet until it matters', sobo: 'pour yourself a zobo', ikoko: 'throw a pot, then fire it', salient: 'hold the harbour',
+};
 export const img = (p, i, small = false) => `/work/${p.slug}/${String(i).padStart(2, '0')}${small ? '-s' : ''}.webp`;
 export const fontsHref = () => {
   const fams = {};

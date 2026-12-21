@@ -6,72 +6,69 @@ const hasPortrait = fs.existsSync('public/me.webp');
 ---
 <Base title="About · Akeem Saka" description="Akeem Ayopelumi Saka (Harqheem), product designer in Lagos, Nigeria. Experience, toolkit and how to reach me.">
   <section class="wrap top">
-    <div class="intro">
+    <div class="intro-g">
       <div>
-        <p class="eyebrow">About</p>
-        <h1 class="display">Hi, I'm Akeem. Most people call me Harqheem.</h1>
+        <p class="kicker">hello ↓</p>
+        <h1 class="title big">Hi, I’m Akeem. <em>Most people call me Harqheem.</em></h1>
+        <div class="bio">
+          <p>I’m a product designer in Lagos. I’ve worked on an AI listing tool for sports card sellers, an admissions portal for a nursing college and a ride-booking app, and I’m now a Product Designer at Demlinks Technologies.</p>
+          <p>I’ve worked on more than fifty products so far; this site shows sixteen of them in full.</p>
+          <p>I design whole products end to end: escrow for freelancers, solar monitoring for homes on a weak grid, course registration for a university, bike delivery for online sellers. I care most about the parts that are easy to skip, like the declined card, the offline save and the empty state.</p>
+          <p>{me.availability}</p>
+        </div>
       </div>
-      {hasPortrait && <div class="me"><img class="lg-dark" src="/me-dark.webp" alt="Portrait of Akeem Saka" width="768" height="960"><img class="lg-light" src="/me.webp" alt="Portrait of Akeem Saka" width="768" height="960"></div>}
-    </div>
-    <div class="bio">
-      <p>I'm a product designer in Lagos. I've worked on an AI listing tool for eBay sellers, an admissions portal for a nursing college and a ride-booking app, and I'm now a Product Designer at Demlinks Technologies.</p>
-      <p>I've worked on more than fifty products so far; this site shows sixteen of them in full.</p>
-      <p>I design whole products end to end: escrow for freelancers, solar monitoring for homes on a weak grid, course registration for a university, bike delivery for online sellers. I care most about the parts that are easy to skip, like the declined card, the offline save and the empty state.</p>
-      <p>{me.availability}</p>
-    </div>
-  </section>
-
-  <section class="wrap sec">
-    <h2 class="eyebrow">Experience</h2>
-    <div>
-    <ol class="xp">
-      {experience.map((x) => (
-        <li>
-          <span class="org">{x.slug ? <a class="link" href={`/work/${x.slug}/`}>{x.org}</a> : x.org}</span>
-          <span class="role">{x.role}{x.kind && <span class="mono kind">{x.kind}</span>}</span>
-          <span class="when mono">{x.when}</span>
-        </li>
-      ))}
-    </ol>
-    <p class="cv"><a class="link" href={resume} target="_blank" rel="noopener">Full résumé</a></p>
+      {hasPortrait && <figure class="pol paper" style="transform:rotate(3deg)">
+        <span class="tape" style="left:34%;top:-14px;transform:rotate(-4deg)"></span>
+        <img class="lg-dark" src="/me-dark.webp" alt="Portrait of Akeem Saka" width="768" height="960">
+        <img class="lg-light" src="/me.webp" alt="Portrait of Akeem Saka" width="768" height="960">
+        <figcaption class="hand">that’s me, Lagos</figcaption>
+      </figure>}
     </div>
   </section>
 
   <section class="wrap sec">
-    <h2 class="eyebrow">Toolkit</h2>
-    <ul class="tools">{toolkit.map((t) => <li>{t}</li>)}</ul>
+    <header class="head"><div><p class="kicker">where I’ve worked ↓</p><h2 class="title">Experience, <em>written down.</em></h2></div></header>
+    <div class="nb paper">
+      <ol class="rows">
+        {experience.map((x, i) => (
+          <li>
+            <span class="hand no">{i + 1}.</span>
+            <span class="serif org">{x.slug ? <a class="link" href={`/work/${x.slug}/`}>{x.org}</a> : x.org}</span>
+            <span class="role">{x.role}{x.kind && <span class="hand kind">{x.kind.toLowerCase()}</span>}</span>
+            <span class="mono when">{x.when}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="cv"><a class="ulink" href={resume} target="_blank" rel="noopener">Full résumé →</a></p>
+    </div>
   </section>
 
-  <section class="wrap sec" id="contact">
-    <h2 class="eyebrow">Contact</h2>
-    <div>
-      <p class="say display">The quickest way to reach me is email.</p>
-      <ul class="links">{links.map(([t, h]) => <li><a href={h} target={h.startsWith('mailto') ? undefined : '_blank'} rel="me noopener"><span>{t}</span><span class="mono">{h.includes('calendly') ? '30 minutes · Calendly' : h.replace('mailto:', '').replace('https://', '').replace('www.', '')}</span></a></li>)}</ul>
-    </div>
+  <section class="wrap sec">
+    <header class="head"><div><p class="kicker">on my desk ↓</p><h2 class="title">The <em>toolkit.</em></h2></div></header>
+    <ul class="tools">{toolkit.map((t, i) => <li class="paper" style={`transform:rotate(${[-3, 2, -1.5, 3, -2, 1.5][i % 6]}deg)`}>{t}</li>)}</ul>
   </section>
 </Base>
 <style>
-  .top{padding-top:64px}
-  .intro{display:flex;justify-content:space-between;gap:48px;align-items:flex-end}
-  h1{font-size:clamp(44px,6.6vw,92px);margin-top:16px;max-width:14ch}
-  .me{width:min(320px,32vw);flex:none}.me img{width:100%;height:auto;border-radius:12px}
-  .bio{max-width:720px;margin-top:48px;display:grid;gap:18px}
-  .bio p{font-size:20px;line-height:1.6;color:var(--ink-2)}
+  .top{padding-top:clamp(48px,6vw,96px)}
+  .big{font-size:clamp(48px,6.8vw,96px);max-width:15ch}
+  .intro-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(48px,7vw,112px);align-items:start}
+  .bio{max-width:680px;margin-top:56px;display:grid;gap:22px}
+  .bio p{font-size:20px;line-height:1.7;color:var(--ink-2)}
   .bio p:first-child{color:var(--ink)}
-  .sec{display:grid;grid-template-columns:200px 1fr;gap:32px;padding-top:96px}
-  .xp{list-style:none;border-top:1px solid var(--ink)}
-  .xp li{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-  .org{font-weight:600;font-size:19px}
-  .role{color:var(--ink-2);display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
-  .kind{color:var(--ink-3);border:1px solid var(--rule);border-radius:10px;padding:1px 8px;font-size:12px}
-  .when{color:var(--ink-3);text-align:right}
-  .cv{margin-top:20px}
-  .tools{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
-  .tools li{padding:8px 16px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}
-  .say{font-size:clamp(30px,3.4vw,44px);margin-bottom:28px}
-  .links{list-style:none;border-top:1px solid var(--ink)}
-  .links a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:19px;font-weight:600}
-  .links a:hover{padding-left:8px;transition:padding .2s}
-  .links .mono{color:var(--ink-3);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  @media (max-width:800px){.sec{grid-template-columns:1fr;gap:16px;padding-top:72px}.xp li{grid-template-columns:1fr}.when{text-align:left}.intro{flex-direction:column;align-items:flex-start}.me{width:220px}}
+  .pol{padding:14px 14px 20px;margin-top:80px}
+  .pol img{width:100%;height:auto}
+  .pol figcaption{font-size:28px;margin-top:14px}
+  .nb{border-radius:6px;padding:32px 40px 40px 88px;position:relative;max-width:1040px}
+  .nb::before{content:"";position:absolute;left:60px;top:0;bottom:0;width:2px;background:var(--pen);opacity:.6}
+  .rows{list-style:none}
+  .rows li{display:grid;grid-template-columns:40px minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr);gap:20px;align-items:baseline;padding:18px 0;border-bottom:1.5px solid var(--rule-blue)}
+  .no{font-weight:700;font-size:30px}
+  .org{font-size:26px;letter-spacing:-.02em;line-height:1.2}
+  .role{font-size:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .kind{font-size:24px}
+  .when{color:var(--ink-2);text-align:right;font-size:12px}
+  .cv{margin-top:28px}
+  .tools{list-style:none;display:flex;flex-wrap:wrap;gap:24px}
+  .tools li{padding:16px 24px;font-size:18px;font-weight:500}
+  @media (max-width:860px){.intro-g{grid-template-columns:1fr}.pol{max-width:280px;margin-top:0}.nb{padding:24px 20px 28px 52px}.nb::before{left:36px}.rows li{grid-template-columns:30px 1fr;gap:4px 10px}.role,.when{grid-column:2;text-align:left}}
 </style>
