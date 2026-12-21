@@ -55,6 +55,8 @@ const items = [['Work', '/work/'], ['Lab', '/lab/'], ['About', '/about/']];
   :global([data-theme="light"]) .sun{display:none}
   :global([data-theme="light"]) .moon{display:block}
   .dot{width:8px;height:8px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 3px var(--rule)}
-  .talk{font-weight:600;font-size:15px;text-decoration:none;background:var(--primary);color:var(--on-primary);height:40px;padding:0 18px;border-radius:20px;display:inline-flex;align-items:center}
-  @media (max-width:760px){.clock{display:none}.mark > span:last-child{display:none}nav a{padding:8px 10px}.talk{font-size:15px}}
+  .talk{font-weight:600;font-size:15px;text-decoration:none;background:var(--primary);color:var(--on-primary);height:40px;padding:0 18px;border-radius:20px;display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+  @media (max-width:760px){.clock{display:none}.mark > span:last-child{display:none}.row{gap:8px}nav{gap:0}nav a{padding:8px 10px;font-size:15px;white-space:nowrap}.right{gap:8px}.mode{width:38px;height:38px;flex:none}.talk{padding:0 14px;height:38px;font-size:14px}}
+  @media (max-width:370px){nav a{padding:8px 7px}.talk{padding:0 12px}}
+  @media (max-width:359px){.talk{display:none}}
 </style>
