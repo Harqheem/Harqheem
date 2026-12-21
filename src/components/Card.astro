@@ -1,0 +1,29 @@
+---
+import { img } from '../data/projects.js';
+const { p, size = 'md' } = Astro.props;
+---
+<article class={`card ${size}`}>
+  <a href={`/work/${p.slug}/`} class="hit">
+    <div class="pic" style={`background:${p.theme.bg}`}><img src={img(p, p.cover, size !== 'lg')} srcset={`${img(p, p.cover, true)} 1200w, ${img(p, p.cover)} 2400w`} sizes={size === 'lg' ? '(max-width:900px) 100vw, 1220px' : '(max-width:900px) 100vw, 620px'} alt={p.alts?.[p.cover - 1] || ''} loading="lazy" width="2400" height="1800"></div>
+    <div class="txt">
+      <h3><span class="name">{p.name}</span><span class="n mono">{p.n}</span></h3>
+      <p class="title">{p.title}</p>
+      <p class="tags mono">{p.tags.join(' · ')}</p>
+    </div>
+  </a>
+</article>
+<style>
+  .hit{display:flex;flex-direction:column;height:100%;text-decoration:none}
+  .pic{aspect-ratio:4/3;overflow:hidden;border-radius:16px}
+  .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .hit:hover .pic img{transform:scale(1.025)}
+  .txt{padding:20px 2px 0;display:flex;flex-direction:column;gap:8px}
+  h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:400}
+  .name{font-family:var(--display);font-weight:600;letter-spacing:-.025em;font-size:30px;line-height:1.05}
+  .n{color:var(--ink-3)}
+  .title{font-size:18px;line-height:1.45;color:var(--ink-2)}
+  .tags{color:var(--ink-3)}
+  .lg .name{font-size:44px}
+  .lg .title{font-size:21px}
+  @media (max-width:900px){.lg .name{font-size:32px}}
+</style>

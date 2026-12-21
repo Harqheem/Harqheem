@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, img } from '../data/projects.js';
+const lab = projects.filter((p) => p.tier === 'lab');
+---
+<Base title="Lab · Akeem Saka" description="Interactive, coded sites by Akeem Saka: a soda brand you can pour, a pottery wheel you can throw on, a war game page with a thermal scope.">
+  <section class="wrap top">
+    <p class="eyebrow">Lab</p>
+    <h1 class="display">Pages you can touch.</h1>
+    <p class="lede">Three coded sites where the interaction is the point. Each runs live below; open it full screen for the real thing.</p>
+  </section>
+  {lab.map((p) => (
+    <section class="wrap item">
+      <div class="frame">
+        <button class="load" type="button" data-src={p.lab} aria-label={`Load ${p.name} here`}>
+          <img src={img(p, p.cover)} srcset={`${img(p, p.cover, true)} 1200w, ${img(p, p.cover)} 2400w`} sizes="(max-width:900px) 100vw, 760px" alt={p.alts?.[0] || ''} loading="lazy" width="2400" height="1800">
+          <span class="pill">Load it here</span>
+        </button>
+      </div>
+      <div class="txt">
+        <span class="mono">{p.n}</span>
+        <h2 class="display">{p.name}</h2>
+        <p class="t">{p.title}</p>
+        <ul>{p.interactions.map((i) => <li>{i}</li>)}</ul>
+        <div class="row"><a class="btn" href={p.lab}>Open full screen</a><a class="link" href={`/work/${p.slug}/`}>How I made it</a></div>
+      </div>
+    </section>
+  ))}
+</Base>
+<script>
+  document.querySelectorAll('.load').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = b.getAttribute('data-src'); f.title = b.getAttribute('aria-label').replace('Load ', '').replace(' here', '');
+    f.setAttribute('loading', 'lazy'); f.setAttribute('allow', 'fullscreen');
+    b.replaceWith(f); f.focus();
+  }));
+</script>
+<style>
+  .top{padding-top:64px}
+  h1{font-size:clamp(44px,7vw,96px);margin-top:16px}
+  .lede{max-width:560px;font-size:20px;color:var(--ink-2);margin-top:20px}
+  .item{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center;padding-top:96px}
+  .frame{background:var(--well);border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+  .frame iframe{width:100%;height:100%;border:0;display:block}
+  .load{all:unset;cursor:pointer;display:block;position:relative;width:100%;height:100%}
+  .load img{width:100%;height:100%;object-fit:cover}
+  .load:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .pill{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--primary);color:var(--on-primary);font-weight:600;padding:12px 22px;border-radius:24px}
+  .txt .mono{color:var(--ink-3)}
+  .txt h2{font-size:52px;margin:8px 0 10px}
+  .t{font-size:20px;color:var(--ink-2)}
+  ul{margin:20px 0 28px;padding-left:18px;display:grid;gap:6px;color:var(--ink-2)}
+  .row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  @media (max-width:900px){.item{grid-template-columns:1fr;gap:24px}}
+</style>

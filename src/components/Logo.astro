@@ -1,0 +1,12 @@
+---
+// Akeem's own H mark, from his Harqheem Figma file. Dark mode: the flat white mark.
+// Light mode: the red mark with its charcoal offset shadow (as on his white logo frame).
+const { size = 32 } = Astro.props;
+const H = 'M113.116 86H133.429V163.519C162.446 165.663 192.042 170.071 224.086 192.56V86H247.514V278.52H227.202V222.461C201.893 194.371 169.636 188.267 136.544 185.132V278.52H113.116V86Z';
+const K = 'M308.413 278.515H279.369L264.735 256.226V215.25L308.413 278.515Z';
+---
+<span class="lgo" aria-hidden="true">
+  <svg class="lg-dark" width={size} height={size} viewBox="100 76 220 213"><path d={H} fill="#FFFFFF"/><path d={K} fill="#FFFFFF"/></svg>
+  <svg class="lg-light" width={size} height={size} viewBox="100 76 220 213"><g transform="translate(-3.116 0)" fill="#373435"><path d={H}/><path d={K}/></g><path d={H} fill="#CA4343"/><path d={K} fill="#CA4343"/></svg>
+</span>
+<style>.lgo{display:flex}</style>

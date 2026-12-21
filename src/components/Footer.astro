@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import { links, me } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap">
+    <hr class="rule">
+    <div class="top">
+      <p class="display big">Have a product that needs a careful pair of hands?</p>
+      <Logo size={120} />
+    </div>
+    <div class="row">
+      <a class="btn" href={`mailto:${me.email}`}>{me.email}</a>
+      <ul>{links.slice(1).map(([t, h]) => <li><a class="link" href={h} rel="me noopener" target="_blank">{t}</a></li>)}</ul>
+    </div>
+    <hr class="rule">
+    <div class="meta mono"><span>© {year} {me.name}</span><span>{me.city}</span></div>
+  </div>
+</footer>
+<style>
+  .foot{padding:0 0 40px;margin-top:140px}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-top:80px}
+  .big{font-size:clamp(40px,6vw,88px);max-width:14ch}
+  .row{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;margin:48px 0 56px}
+  ul{list-style:none;display:flex;flex-wrap:wrap;gap:22px}
+  .meta{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;margin-top:24px;color:var(--ink-3)}
+  @media (max-width:700px){.top :global(svg){display:none}}
+</style>

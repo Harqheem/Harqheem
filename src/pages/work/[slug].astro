@@ -1,0 +1,136 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects, img } from '../../data/projects.js';
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props;
+const isWork = p.tier === 'work', isLab = p.tier === 'lab';
+const meta = [
+  ['Role', p.role || 'Product designer, end to end'],
+  ['When', p.year || '2026'],
+  ['Platform', p.platforms],
+  ['Scope', p.scope],
+];
+const used = new Set([p.cover, ...(p.decisions || []).map((d) => d.img)]);
+const gallery = Array.from({ length: p.count }, (_, i) => i + 1).filter((i) => !used.has(i));
+const pic = (i, eager = false) => ({ src: img(p, i), srcset: `${img(p, i, true)} 1200w, ${img(p, i)} 2400w`, alt: p.alts?.[i - 1] || '', loading: eager ? 'eager' : 'lazy', width: 2400, height: 1800 });
+---
+<Base title={`${p.name}: ${p.title} · Akeem Saka`} description={p.summary} image={img(p, p.cover)}>
+  <article>
+    <header class="band">
+      <div class="wrap">
+        <a class="back mono" href="/work/">← All work</a>
+        <p class="mono kicker">{p.n} · {p.tags.join(' · ')}</p>
+        <h1><span class="name display">{p.name}</span><span class="title display">{p.title}</span></h1>
+        <p class="lede">{p.summary}</p>
+        <dl class="meta">{meta.map(([k, v]) => <div><dt class="mono">{k}</dt><dd>{v}</dd></div>)}</dl>
+        {isLab && <a class="play" href={p.lab}>Play with it live →</a>}
+      </div>
+    </header>
+
+    <figure class="wrap cover"><img {...pic(p.cover, true)} sizes="(max-width:1300px) 100vw, 1220px" fetchpriority="high"></figure>
+
+    <div class="wrap body">
+      <section class="sec"><h2 class="eyebrow">The problem</h2><div class="prose">{p.problem.map((t) => <p>{t}</p>)}</div></section>
+
+      {p.audience && <section class="sec"><h2 class="eyebrow">Who it's for</h2><ul class="who">{p.audience.map(([w, d]) => <li><strong>{w}</strong><span>{d}</span></li>)}</ul></section>}
+
+      <section class="sec"><h2 class="eyebrow">How I approached it</h2><div class="prose"><p>{p.research}</p></div></section>
+
+      {isLab && p.interactions && <section class="sec"><h2 class="eyebrow">What you can do</h2><ul class="list">{p.interactions.map((t) => <li>{t}</li>)}</ul><div class="prose"><p>{p.craft}</p></div></section>}
+    </div>
+
+    {p.decisions && <section class="decisions">
+      <div class="wrap"><h2 class="eyebrow">Key decisions</h2></div>
+      {p.decisions.map((d, i) => (
+        <div class={`wrap dec ${i % 2 ? 'flip' : ''}`}>
+          <div class="dtxt"><span class="mono">{String(i + 1).padStart(2, '0')}</span><h3 class="display">{d.t}</h3><p>{d.p}</p></div>
+          <figure><img {...pic(d.img)} sizes="(max-width:900px) 100vw, 60vw"></figure>
+        </div>
+      ))}
+    </section>}
+
+    <div class="wrap body">
+      {p.states && <section class="sec"><h2 class="eyebrow">States I designed for</h2><ul class="list">{p.states.map((s) => <li>{s}</li>)}</ul></section>}
+
+      {p.system && <section class="sec"><h2 class="eyebrow">System</h2>
+        <div class="sys">
+          <ul class="sw">{p.system.palette.map(([hex, n]) => <li><span style={`background:${hex}`}></span><b>{n}</b><code class="mono">{hex}</code></li>)}</ul>
+          <div class="prose"><p>{p.system.type}</p><p>{p.system.note}</p></div>
+        </div></section>}
+
+      {p.outcome && <section class="sec"><h2 class="eyebrow">Outcome</h2><div class="prose"><p>{p.outcome}</p></div></section>}
+
+      {p.tests && <section class="sec"><h2 class="eyebrow">What I'd measure next</h2>
+        <table class="tests"><thead><tr><th scope="col">Assumption</th><th scope="col">How I'd check it</th></tr></thead>
+        <tbody>{p.tests.map(([a, t]) => <tr><td>{a}</td><td>{t}</td></tr>)}</tbody></table></section>}
+
+      {p.learned && <section class="sec"><h2 class="eyebrow">What I learned</h2><blockquote class="display">{p.learned}</blockquote></section>}
+    </div>
+
+    {gallery.length > 0 && <section class="wrap gallery" aria-label="More screens">{gallery.map((i) => <figure><img {...pic(i)} sizes="(max-width:900px) 100vw, 50vw"></figure>)}</section>}
+
+    <div class="wrap body">
+      <p class="fine">
+        Names, people and figures inside the screens are sample data.
+        {p.dribbble && <> <a class="link" href={p.dribbble} target="_blank" rel="noopener">See the shots on Dribbble</a>.</>}
+      </p>
+    </div>
+
+    <a class="next" href={`/work/${next.slug}/`}>
+      <span class="wrap"><span class="mono">Next · {next.n}</span><span class="nname display">{next.name}</span><span class="ntitle">{next.title} →</span></span>
+    </a>
+  </article>
+</Base>
+<style>
+  .band{padding:40px 0 24px}
+  .back{color:inherit;text-decoration:none}
+  .kicker{margin-top:48px}
+  h1{display:flex;flex-direction:column;gap:32px;margin-top:18px;font-weight:400}
+  .name{font-size:clamp(56px,10vw,148px)}
+  .title{font-size:clamp(28px,3.4vw,46px);max-width:22ch;line-height:1.08;font-weight:500;letter-spacing:-.025em}
+  .lede{max-width:640px;font-size:20px;line-height:1.55;margin-top:22px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--rule)}
+  .meta dt{margin-bottom:6px}
+  .meta dd{font-size:15px;line-height:1.45}
+  .play{display:inline-block;margin-top:32px;background:var(--primary);color:var(--on-primary);padding:14px 24px;border-radius:26px;text-decoration:none;font-weight:700}
+  .cover{margin-top:-1px;padding-top:40px}
+  .cover img{border-radius:16px;width:100%}
+  .body{max-width:900px}
+  .sec{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:56px 0 0}
+  .sec .eyebrow{padding-top:6px}
+  .prose p{font-size:19px;line-height:1.65;color:var(--ink)}
+  .prose p+p{margin-top:16px}
+  .who{list-style:none;display:grid;gap:18px}
+  .who li{display:flex;flex-direction:column;gap:4px}
+  .who strong{font-size:19px}
+  .who span{color:var(--ink-2)}
+  .list{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+  .list li{padding-left:22px;position:relative;font-size:18px}
+  .list li::before{content:'';position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--ink)}
+  .decisions{padding-top:96px}
+  .dec{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:center;margin-top:56px}
+  .dec.flip{grid-template-columns:1.5fr 1fr}
+  .dec.flip .dtxt{order:2}
+  .dtxt .mono{color:var(--ink-3)}
+  .dtxt h3{font-size:clamp(30px,3.2vw,44px);margin:10px 0 16px}
+  .dtxt p{font-size:18px;line-height:1.65;color:var(--ink-2)}
+  .dec figure img,.gallery img{border-radius:14px}
+  .sys{display:grid;gap:24px}
+  .sw{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+  .sw li{display:flex;flex-direction:column;gap:4px;font-size:15px}
+  .sw span{height:64px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .sw code{color:var(--ink-3)}
+  .tests{width:100%;border-collapse:collapse;font-size:17px}
+  .tests th{text-align:left;font-family:var(--mono);font-weight:400;font-size:13px;color:var(--ink-3);padding:0 16px 10px 0;border-bottom:1px solid var(--ink)}
+  .tests td{padding:14px 16px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
+  blockquote{font-size:clamp(28px,3vw,40px);line-height:1.12;font-weight:500}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:96px}
+  .fine{margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);color:var(--ink-3);font-size:15px}
+  .next{display:block;text-decoration:none;margin-top:96px;padding:72px 0 0;border-top:1px solid var(--rule)}
+  .next .wrap{display:flex;flex-direction:column;gap:10px}
+  .nname{font-size:clamp(48px,8vw,120px)}
+  .ntitle{font-size:20px}
+  @media (max-width:900px){.meta{grid-template-columns:1fr 1fr}.sec{grid-template-columns:1fr;gap:14px;padding-top:44px}.dec,.dec.flip{grid-template-columns:1fr;gap:24px}.dec.flip .dtxt{order:0}.gallery{grid-template-columns:1fr}}
+</style>

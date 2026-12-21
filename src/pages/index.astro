@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Shelf from '../components/Shelf.astro';
+import Card from '../components/Card.astro';
+import { projects } from '../data/projects.js';
+import { principles, me } from '../data/site.js';
+---
+<Base>
+  <section class="hero wrap">
+    <div class="tops"><p class="eyebrow">Akeem Saka (Harqheem) · Product designer · Lagos</p><p class="eyebrow avail"><span aria-hidden="true"></span>Open to work</p></div>
+    <h1 class="display">Complex products, made obvious.</h1>
+    <div class="sub">
+      <p class="intro">I design web and mobile products where the details carry real weight: money that has to arrive, cards that have to list, applications that can't get lost.</p>
+      <dl class="facts">
+        <div><dt class="mono">Now</dt><dd>Product Designer, Demlinks Technologies</dd></div>
+        <div><dt class="mono">Before</dt><dd>Product Designer, Speedy Card Lister AI. 200+ sellers onboarded since launch</dd></div>
+      </dl>
+      <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="/about/#contact">Get in touch</a></div>
+    </div>
+  </section>
+
+  <Shelf />
+
+  <section id="work" class="wrap block">
+    <header class="head split"><div><p class="eyebrow">01 · Selected work</p><h2 class="display">Products, end to end</h2></div>
+      <p class="note">Web apps, mobile apps and sites across fintech, education, mobility, health, climate and commerce. Each one opens into the full story: the problem, the decisions and the screens.</p></header>
+    <div class="grid-work">
+      <Card p={projects[0]} size="lg" />
+      {projects.slice(1).map((p) => <Card p={p} />)}
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <header class="head"><p class="eyebrow">02 · How I work</p><h2 class="display">Four habits</h2></header>
+    <ol class="principles">{principles.map(([t, d], i) => <li><span class="mono">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </section>
+</Base>
+<style>
+  .hero{padding:64px var(--gut) 72px}
+  .tops{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .avail{display:flex;align-items:center;gap:8px}
+  .avail span{width:8px;height:8px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 4px var(--rule)}
+  h1{font-size:clamp(60px,12.2vw,196px);line-height:.9;letter-spacing:-.045em;max-width:9.5ch;margin-top:36px}
+  .sub{display:grid;grid-template-columns:1.2fr 1fr auto;gap:32px 56px;align-items:end;margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
+  .intro{font-size:21px;line-height:1.5;color:var(--ink-2);max-width:34ch}
+  .facts{display:grid;gap:14px}
+  .facts dt{color:var(--ink-3);margin-bottom:2px}
+  .facts dd{font-size:16px;line-height:1.45}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  @media (max-width:1000px){.sub{grid-template-columns:1fr 1fr}.cta{grid-column:1/-1}}
+  @media (max-width:640px){.sub{grid-template-columns:1fr}}
+  .block{padding-top:120px}
+  .head{margin-bottom:40px}
+  .head h2{font-size:clamp(36px,4.6vw,60px);margin-top:12px}
+  .split{display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between;align-items:flex-end}
+  .note{max-width:460px;color:var(--ink-2)}
+  .grid-work{display:grid;grid-template-columns:1fr 1fr;gap:64px 32px}
+  .grid-work > :global(:first-child){grid-column:1/-1}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  .principles{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--rule);padding-top:32px}
+  .principles h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:28px;line-height:1.1;margin:12px 0 10px}
+  .principles p{color:var(--ink-2);font-size:16px}
+  .principles .mono{color:var(--ink-3)}
+  @media (max-width:1000px){.principles{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr}}
+  @media (max-width:700px){.grid,.grid-work,.grid.three,.principles{grid-template-columns:1fr}.hero{padding-top:40px}.block{padding-top:88px}}
+</style>
