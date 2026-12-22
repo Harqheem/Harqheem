@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { kinds } from '../../data/motion.js';
+---
+<Base title="Motion · Akeem Saka" description="Motion work by Akeem Saka, grouped by kind. Starting with ten logo animations.">
+  <section class="wrap top">
+    <header class="head">
+      <div><p class="kicker">motion ↓</p><h1 class="title big">Things that <em>move.</em></h1></div>
+      <p class="intro">Short films, sorted by kind. Each kind has its own page.</p>
+    </header>
+  </section>
+  {kinds.map((k, i) => (
+    <section class={`wrap kind ${i % 2 ? 'flip' : ''}`}>
+      <a class="stack" href={`/motion/${k.slug}/`} tabindex="-1" aria-hidden="true">
+        {['quad', 'longstem', 'haske'].map((slug) => k.films.find((f) => f.slug === slug) || k.films[0]).map((f, j) => (
+          <span class={`paper print still s${j}`}><img src={`/motion/logo/${f.slug}.webp`} alt="" width="1280" height="720" loading={j ? 'lazy' : 'eager'}></span>
+        ))}
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+      </a>
+      <div class="txt">
+        <p class="hand no">{k.hand}</p>
+        <h2 class="serif nm"><a href={`/motion/${k.slug}/`}>{k.name}</a></h2>
+        <p class="t">{k.blurb}</p>
+        <p class="mono cnt">{k.films.length} films · {k.films.map((f) => f.name).join(' · ')}</p>
+        <a class="btn" href={`/motion/${k.slug}/`}>Watch all {k.films.length === 10 ? 'ten' : k.films.length} →</a>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .top{padding-top:clamp(48px,6vw,96px)}
+  .big{font-size:clamp(56px,8vw,120px)}
+  .kind{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(48px,7vw,112px);align-items:center;padding-bottom:var(--sec)}
+  .flip .stack{order:2}
+  .stack{position:relative;display:block;aspect-ratio:16/11}
+  .still{position:absolute;padding:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .still img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1B1815}
+  .s0{left:0;top:0;width:56%;transform:rotate(-4deg);z-index:1}
+  .s1{right:0;top:5%;width:52%;transform:rotate(5deg)}
+  .s2{left:22%;bottom:0;width:58%;transform:rotate(1.5deg);z-index:2}
+  .stack:hover .s0{transform:rotate(-7deg) translate(-10px,-6px)}
+  .stack:hover .s1{transform:rotate(8deg) translate(10px,-8px)}
+  .stack:hover .s2{transform:rotate(0) translateY(-6px)}
+  .play{position:absolute;left:calc(22% - 20px);bottom:-14px;z-index:3;width:72px;height:72px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;box-shadow:var(--shadow);transition:scale .3s cubic-bezier(.3,1.8,.5,1)}
+  .play svg{margin-left:3px}
+  .stack:hover .play{scale:1.12}
+  .no{font-size:30px;color:var(--pen);transform:rotate(-2deg);transform-origin:left}
+  .nm{font-size:clamp(44px,5vw,72px);letter-spacing:-.03em;line-height:1;margin-top:12px}
+  .nm a{text-decoration:none}
+  .nm a:hover{color:var(--pen)}
+  .t{font-size:18px;line-height:1.55;color:var(--ink-2);margin-top:20px;max-width:44ch}
+  .cnt{font-size:12px;color:var(--ink-2);margin:20px 0 32px;line-height:1.7}
+  @media (max-width:900px){.kind{grid-template-columns:1fr}.flip .stack{order:0}}
+</style>
