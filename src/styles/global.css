@@ -79,3 +79,28 @@ a.tilt:hover,a:hover>.tilt{transform:rotate(0deg) translateY(-4px)!important}
 @media (max-width:860px){
   .head{grid-template-columns:1fr;gap:24px}
 }
+
+/* ---------- Motion (transform, opacity, clip-path and stroke only; off for reduced motion) ---------- */
+@keyframes write{from{clip-path:inset(-30% 100% -30% -6%)}to{clip-path:inset(-30% -6% -30% -6%)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drop{from{opacity:0;translate:0 32px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+@keyframes rise{from{opacity:0;translate:0 80px}to{opacity:1;translate:0 0}}
+@keyframes land{from{opacity:0;scale:1.14}to{opacity:1;scale:1}}
+@keyframes pop{0%{opacity:0;scale:.3}60%{opacity:1;scale:1.12}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .mast{view-transition-name:mast}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+  .vt-theme::view-transition-old(root),.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  /* scroll reveals: classes are only added by the script, so no-JS pages stay complete */
+  .rv:not(.in){opacity:0}
+  .rv.in{animation:drop .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+  .spines li.rv.in{animation-name:rise;animation-duration:.7s}
+  .rv-w:not(.in){opacity:0}
+  .rv-w.in{animation:write .9s cubic-bezier(.4,0,.2,1) var(--d,0s) both}
+  .rv-d .pen{stroke-dasharray:1}
+  .rv-d:not(.in) .pen{stroke-dashoffset:1}
+  .rv-d.in .pen{animation:draw 1.1s cubic-bezier(.5,0,.2,1) var(--d,0s) both}
+  /* first paint on every page: the nav circle is drawn */
+  .circ .pen{stroke-dasharray:1;animation:draw .9s cubic-bezier(.5,0,.2,1) .25s both}
+}

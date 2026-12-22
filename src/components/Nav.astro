@@ -13,7 +13,7 @@ const items = [['Work', '/work/'], ['Lab', '/lab/'], ['About', '/about/']];
       {items.map(([t, h]) => (
         <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>
           {t}
-          {path.startsWith(h) && <svg class="circ" viewBox="0 0 84 46" aria-hidden="true"><path class="pen" stroke-width="2.2" d="M9.7 14C24.9 2.1 68.5 1.6 79.5 16.8c3.3 16.6-21 28.1-44.5 27.2C10 43 2.3 33.7 5.3 24.6 8.5 15.1 30 8.4 55 9"/></svg>}
+          {path.startsWith(h) && <svg class="circ" viewBox="0 0 84 46" aria-hidden="true"><path pathLength="1" class="pen" stroke-width="2.2" d="M9.7 14C24.9 2.1 68.5 1.6 79.5 16.8c3.3 16.6-21 28.1-44.5 27.2C10 43 2.3 33.7 5.3 24.6 8.5 15.1 30 8.4 55 9"/></svg>}
         </a>
       ))}
     </nav>
@@ -34,12 +34,22 @@ const items = [['Work', '/work/'], ['Lab', '/lab/'], ['About', '/about/']];
   tick(); setInterval(tick, 15000);
   const btn = document.getElementById('mode');
   const sync = () => { const dark = document.documentElement.dataset.theme === 'dark'; btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); btn.setAttribute('aria-pressed', String(dark)); };
-  btn.addEventListener('click', () => {
+  const apply = () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('theme', next); } catch (e) {}
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', next === 'dark' ? '#373435' : '#FAF9F6');
     sync();
+  };
+  btn.addEventListener('click', () => {
+    const root = document.documentElement;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+    const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('vt-theme');
+    const t = document.startViewTransition(apply);
+    t.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] }, { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' }));
+    t.finished.finally(() => root.classList.remove('vt-theme'));
   });
   sync();
 </script>
@@ -56,6 +66,8 @@ const items = [['Work', '/work/'], ['Lab', '/lab/'], ['About', '/about/']];
   .clock{color:var(--ink-2);font-size:12px}
   .mode{all:unset;cursor:pointer;width:42px;height:42px;border-radius:21px;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-2);flex:none}
   .mode:hover{color:var(--pen)}
+  .mode svg{transition:rotate .5s cubic-bezier(.3,1.8,.5,1)}
+  .mode:hover svg{rotate:-25deg}
   .mode:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .sun{display:none}
   :global([data-theme="dark"]) .sun{display:block}

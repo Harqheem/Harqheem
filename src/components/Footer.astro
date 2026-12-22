@@ -16,6 +16,7 @@ const K = 'M308.413 278.515H279.369L264.735 256.226V215.25L308.413 278.515Z';
     </div>
   </div>
   <div class="env-wrap" aria-hidden="true">
+    <div class="letter"><p class="hand">Hi Akeem,<br>I have a product that<br>needs a careful pair of hands…</p></div>
     <div class="env">
       <svg class="flap" viewBox="0 0 460 170" preserveAspectRatio="none"><path d="M2 2 230 150 458 2" fill="none" stroke="rgba(80,55,20,.35)" stroke-width="2"/></svg>
       <div class="stamp"><svg viewBox="100 76 220 213" width="44" height="44"><path d={H} fill="#CA4343"/><path d={K} fill="#CA4343"/></svg><span>LAGOS</span></div>
@@ -27,7 +28,7 @@ const K = 'M308.413 278.515H279.369L264.735 256.226V215.25L308.413 278.515Z';
 </section>
 
 <footer class="wrap foot">
-  <svg class="wave" viewBox="0 0 1248 16" preserveAspectRatio="none" aria-hidden="true"><path class="pen" style="stroke:var(--ink)" stroke-width="2" d="M2 8.5C40 2.5 80 14.5 120 8.5S200 2.5 240 8.5s80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 46 2 46 0"/></svg>
+  <svg class="wave" viewBox="0 0 1248 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="pen" style="stroke:var(--ink)" stroke-width="2" d="M2 8.5C40 2.5 80 14.5 120 8.5S200 2.5 240 8.5s80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 46 2 46 0"/></svg>
   <div class="row">
     <div class="cap"><span style="color:var(--ink)">© {new Date().getFullYear()} {me.name}</span><br>Lagos, Nigeria</div>
     <p class="sig hand" aria-hidden="true">— Akeem</p>
@@ -42,7 +43,11 @@ const K = 'M308.413 278.515H279.369L264.735 256.226V215.25L308.413 278.515Z';
   .mail:hover{color:var(--pen)}
   .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px}
   .env-wrap{position:relative;padding:40px 0 90px}
-  .env{position:relative;aspect-ratio:460/300;background:#D8BE92;border-radius:4px;transform:rotate(-4deg);box-shadow:var(--shadow);color:#1B1815}
+  .letter{position:absolute;left:9%;right:9%;top:40px;aspect-ratio:460/260;background:#fff;border-radius:3px;box-shadow:var(--shadow);transform:rotate(-4deg);padding:6% 7%;color:#1B1815;translate:0 4%;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
+  .letter p{font-size:clamp(20px,2vw,28px);line-height:1.15;color:#C8423B}
+  .env-wrap.in .letter{translate:0 -24%}
+  .env-wrap:hover .letter{translate:0 -46%}
+  .env{position:relative;z-index:1;aspect-ratio:460/300;background:#D8BE92;border-radius:4px;transform:rotate(-4deg);box-shadow:var(--shadow);color:#1B1815}
   .flap{position:absolute;inset:0 0 auto 0;width:100%;height:57%}
   .stamp{position:absolute;right:5%;top:7%;width:20%;aspect-ratio:92/112;background:#fff;border:2px dashed #B08F5C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform:rotate(4deg)}
   .stamp svg{width:48%;height:auto}

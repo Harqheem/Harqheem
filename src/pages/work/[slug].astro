@@ -85,7 +85,7 @@ const tilt = (i) => [-1.4, 1.2, -0.8, 1.6][i % 4];
           <tbody>{p.tests.map(([a, t]) => <tr><td>{a}</td><td>{t}</td></tr>)}</tbody></table>
         </div></section>}
 
-      {p.learned && <section class="blk"><p class="kicker">what I learned ↓</p><blockquote class="serif"><em>{p.learned}</em><svg viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path class="pen" stroke-width="3" d="M3 9c120-6 260-7 400-4s150 2 194-1"/></svg></blockquote></section>}
+      {p.learned && <section class="blk"><p class="kicker">what I learned ↓</p><blockquote class="serif"><em>{p.learned}</em><svg viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="pen" stroke-width="3" d="M3 9c120-6 260-7 400-4s150 2 194-1"/></svg></blockquote></section>}
     </div>
 
     {gallery.length > 0 && <section class="wrap gallery" aria-label="More screens">{gallery.map((i, k) => <figure class="paper print" style={`transform:rotate(${tilt(k + 1)}deg)`}><img {...pic(i)} sizes="(max-width:900px) 100vw, 50vw"></figure>)}</section>}

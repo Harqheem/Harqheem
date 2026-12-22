@@ -1,5 +1,5 @@
 ---
-import { projects } from '../data/projects.js';
+import { projects, hands } from '../data/projects.js';
 // Each spine is styled like the product it holds (from the Scrapbook design in Figma).
 const S = {
   speedy:       { bg: '#2C2766', fg: '#FAF9F6', f: 'serif-b', w: 59, h: 440 },
@@ -27,7 +27,7 @@ const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
       <img class="cut ball" src="/cut/ball.webp" alt="" width="320" height="313" loading="lazy">
       <ol class="spines">
         {projects.map((p, i) => { const s = S[p.slug]; return (
-          <li style={`--w:${s.w}px;--h:${s.h}px;--r:${s.r || 0}deg`} class={i === 0 ? 'out' : ''}>
+          <li style={`--w:${s.w}px;--h:${s.h}px;--r:${s.r || 0}deg`} class={i === 0 ? 'out' : ''} data-hand={hands[p.slug]}>
             <a class={`spine f-${s.f} ${s.edge ? 'edge' : ''}`} href={`/work/${p.slug}/`} style={`--bg:${s.bg};--fg:${s.fg}`}>
               <span class="lab mono">{p.n}</span>
               <span class="nm">{label(p)}</span>
@@ -38,12 +38,12 @@ const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
         ); })}
       </ol>
       <img class="cut can" src="/cut/can.webp" alt="" width="300" height="579" loading="lazy">
-      <svg class="plank" viewBox="0 0 1248 10" preserveAspectRatio="none" aria-hidden="true"><path class="pen" style="stroke:var(--ink)" stroke-width="4" d="M2 4.9C200 2.9 420 6.9 640 3.9s400 3 606 0"/></svg>
+      <svg class="plank" viewBox="0 0 1248 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="pen" style="stroke:var(--ink)" stroke-width="4" d="M2 4.9C200 2.9 420 6.9 640 3.9s400 3 606 0"/></svg>
       <p class="hand start" aria-hidden="true">start here!</p>
-      <svg class="arr a-start" viewBox="0 0 40 56" aria-hidden="true"><path class="pen" stroke-width="2.5" d="M8 4c10 14 16 30 14 48m0 0L12 42m10 10 10-12"/></svg>
+      <svg class="arr a-start" viewBox="0 0 40 56" aria-hidden="true"><path pathLength="1" class="pen" stroke-width="2.5" d="M8 4c10 14 16 30 14 48m0 0L12 42m10 10 10-12"/></svg>
       {[['money that has<br>to arrive', 4], ['facts, not<br>WhatsApp', 9], ['throw a pot<br>in 3D!', 15]].map(([t, n], k) => (
         <div class={`under u${k}`} aria-hidden="true">
-          <svg viewBox="0 0 30 46"><path class="pen" stroke-width="2.5" d="M16 44c-4-14-4-28-1-40m0 0L6 14m9-10 9 10"/></svg>
+          <svg viewBox="0 0 30 46"><path pathLength="1" class="pen" stroke-width="2.5" d="M16 44c-4-14-4-28-1-40m0 0L6 14m9-10 9 10"/></svg>
           <p class="hand" set:html={t}></p>
         </div>
       ))}
@@ -78,9 +78,9 @@ const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
   .dot{width:6px;height:6px;border-radius:3px;background:currentColor;opacity:.7}
   .spine:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
   .plank{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:10px}
-  .start{position:absolute;left:114px;top:4px;font-size:32px;transform:rotate(4deg)}
+  .start{position:absolute;left:114px;top:4px;font-size:32px;transform:rotate(4deg);white-space:nowrap;transition:translate .45s cubic-bezier(.2,.7,.2,1)}
   .arr{position:absolute;width:40px;height:56px;overflow:visible}
-  .a-start{left:154px;top:42px}
+  .a-start{left:154px;top:42px;transition:translate .45s cubic-bezier(.2,.7,.2,1)}
   .under{position:absolute;top:calc(100% + 16px);display:flex;flex-direction:column;align-items:flex-start}
   .under svg{width:30px;height:46px;overflow:visible;margin-left:24px}
   .under p{font-size:32px;line-height:1;margin-top:4px}
