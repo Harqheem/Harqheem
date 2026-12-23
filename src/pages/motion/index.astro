@@ -2,18 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import { kinds } from '../../data/motion.js';
 ---
-<Base title="Motion · Akeem Saka" description="Motion work by Akeem Saka, grouped by kind. Starting with ten logo animations.">
+<Base title="Motion · Akeem Saka" description="Motion work by Akeem Saka, grouped by kind. Logo animations, product explainers and micro interactions.">
   <section class="wrap top">
     <header class="head">
       <div><p class="kicker">motion ↓</p><h1 class="title big">Things that <em>move.</em></h1></div>
-      <p class="intro">Short films, sorted by kind: logo animations and product explainers. Each kind has its own page.</p>
+      <p class="intro">Short films, sorted by kind: logo animations, product explainers and micro interactions. Each kind has its own page.</p>
     </header>
   </section>
   {kinds.map((k, i) => (
     <section class={`wrap kind ${i % 2 ? 'flip' : ''}`}>
       <a class="stack" href={`/motion/${k.slug}/`} tabindex="-1" aria-hidden="true">
         {k.picks.map((slug) => k.films.find((f) => f.slug === slug) || k.films[0]).map((f, j) => (
-          <span class={`paper print still s${j}`}><img src={`/motion/${k.dir}/${f.slug}.webp`} alt="" width="1280" height="720" loading={j ? 'lazy' : 'eager'}></span>
+          <span class={`paper print still s${j}`}><img src={k.still ? k.still(f) : `/motion/${k.dir}/${f.slug}.webp`} alt="" width="1280" height="720" style={k.ar ? `aspect-ratio:${k.ar}` : undefined} loading={j ? 'lazy' : 'eager'}></span>
         ))}
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
       </a>
@@ -21,7 +21,7 @@ import { kinds } from '../../data/motion.js';
         <p class="hand no">{k.hand}</p>
         <h2 class="serif nm"><a href={`/motion/${k.slug}/`}>{k.name}</a></h2>
         <p class="t">{k.blurb}</p>
-        <p class="mono cnt">{k.films.length} films · {k.films.map((f) => f.name).join(' · ')}</p>
+        <p class="mono cnt">{k.films.length} {k.unit || 'films'} · {k.films.map((f) => f.name).join(' · ')}</p>
         <a class="btn" href={`/motion/${k.slug}/`}>Watch all {['zero','one','two','three','four','five','six','seven','eight','nine','ten'][k.films.length] || k.films.length} →</a>
       </div>
     </section>

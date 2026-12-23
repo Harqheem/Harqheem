@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro';
+import { kinds, words, secs, microFile, microPoster } from '../../data/motion.js';
+const k = kinds.find((x) => x.slug === 'micro-interactions');
+const total = k.films.reduce((n, m) => n + m.clips.length, 0);
+---
+<Base title="Micro interactions · Motion · Akeem Saka" description={`${words[k.films.length]} sets of micro interactions by Akeem Saka, ${total} in all: ${k.films.map((f) => f.name).join(', ')}.`}>
+  <section class="wrap top">
+    <a class="ulink back" href="/motion/">← Motion</a>
+    <header class="head">
+      <div><p class="kicker k1">micro interactions ↓</p><h1 class="title big">Small moments, <em>done properly.</em></h1></div>
+      <p class="intro">{k.blurb} Hover a cover or a clip on a computer for a silent preview; press play to watch with sound.</p>
+    </header>
+    <nav class="jump" aria-label="Sets on this page">
+      {k.films.map((m) => <a class="mono" href={`#${m.slug}`}>{m.name}</a>)}
+    </nav>
+  </section>
+  {k.films.map((m, i) => (
+    <section class="wrap set" id={m.slug} data-combined={microFile(m, 'combined')} data-cover={microFile(m, 'layout')} aria-labelledby={`${m.slug}-h`}>
+      <div class={`row ${i % 2 ? 'flip' : ''}`}>
+        <div class="paper print fr" style={`transform:rotate(${i % 2 ? 1 : -1}deg)`}>
+          <span class="tape" style="left:44%;top:-14px" aria-hidden="true"></span>
+          <div class="scr">
+            <video src={microFile(m, 'layout')} poster={microPoster(`${m.slug}_layout`)} preload="none" playsinline muted width="1600" height="1200" aria-label={`${m.name}: all ${m.clips.length} interactions on one screen`}></video>
+            <button class="go" type="button" aria-label={`Play the ${m.name} film with sound, ${secs(m.secs)}`}>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+              <span>Watch the set · {secs(m.secs)}</span>
+            </button>
+          </div>
+        </div>
+        <div class="meta">
+          <p class="hand no">{m.hand}</p>
+          <h2 class="serif nm" id={`${m.slug}-h`}>{m.name}</h2>
+          <p class="mono m">{words[m.clips.length].toLowerCase()} interactions · sound on the films</p>
+          <p class="t">{m.about}</p>
+        </div>
+      </div>
+      <ol class="clips">
+        {m.clips.map((c, j) => (
+          <li class="clip">
+            <button class="cv" type="button" aria-label={`Play ${c.name} with sound`}>
+              <video src={`/motion/micro/${c.file}`} poster={microPoster(c.file)} preload="none" playsinline muted width="1920" height="1080" aria-hidden="true"></video>
+              <span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+            </button>
+            <h3 class="cn"><span class="mono ci">{String(j + 1).padStart(2, '0')}</span>{c.name}</h3>
+            <p class="ca">{c.about}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <section class="wrap"><p class="mono fine">The figures in the Plot charts are sample data.</p></section>
+</Base>
+<script>import '../../scripts/micro.js';</script>
+<style>
+  .top{padding-top:clamp(48px,6vw,96px)}
+  .back{display:inline-block;font-size:15px}
+  .k1{display:block;width:max-content;margin-top:48px}
+  .big{font-size:clamp(56px,8vw,120px)}
+  .jump{display:flex;flex-wrap:wrap;gap:8px 20px;margin:40px 0 clamp(72px,8vw,120px)}
+  .jump a{font-size:13px;color:var(--ink-2)}
+  .jump a:hover{color:var(--pen)}
+  .set{padding-bottom:clamp(96px,11vw,168px);scroll-margin-top:96px}
+  .row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+  .flip .fr{order:2}
+  .fr{position:relative;padding:14px 14px 18px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .row:hover .fr{transform:rotate(0) translateY(-4px)!important}
+  .scr{position:relative;aspect-ratio:4/3;background:#1B1815;overflow:hidden;transition:aspect-ratio .35s cubic-bezier(.2,.7,.2,1)}
+  .on .scr{aspect-ratio:16/9}
+  .scr video{display:block;width:100%;height:100%;object-fit:cover}
+  .go{all:unset;cursor:pointer;position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#FAF9F6;color:#1B1815;font-family:var(--mono);font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:scale .3s cubic-bezier(.3,1.8,.5,1),opacity .2s}
+  .go:hover{scale:1.06}
+  .go:focus-visible,.cv:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+  .on .go{opacity:0;pointer-events:none}
+  .no{font-size:28px;color:var(--pen);transform:rotate(-2deg);transform-origin:left}
+  .nm{font-size:clamp(44px,5vw,72px);margin-top:8px;letter-spacing:-.03em;line-height:1}
+  .m{color:var(--ink-2);font-size:12px;margin-top:14px}
+  .t{font-size:18px;line-height:1.55;color:var(--ink-2);margin-top:14px;max-width:40ch}
+  .clips{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(20px,3vw,40px);margin-top:clamp(56px,6vw,88px)}
+  .cv{all:unset;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:16/9;background:#1B1815;overflow:hidden;border:6px solid #fff;box-shadow:var(--shadow);box-sizing:border-box;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .clip:nth-child(3n+1) .cv{transform:rotate(-.6deg)}
+  .clip:nth-child(3n+3) .cv{transform:rotate(.7deg)}
+  .cv:hover,.playing .cv{transform:translateY(-4px) rotate(0)!important}
+  .cv video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .pl{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#FAF9F6;color:#1B1815;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:opacity .2s}
+  .pl svg{margin-left:2px}
+  .playing .pl{opacity:0}
+  .cn{font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:-.01em;margin-top:18px;display:flex;gap:10px;align-items:baseline}
+  .ci{font-size:12px;color:var(--pen)}
+  .ca{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:6px;max-width:38ch}
+  .fine{font-size:12px;color:var(--ink-2);padding-bottom:var(--sec)}
+  @media (max-width:900px){.row{grid-template-columns:1fr;gap:32px}.flip .fr{order:0}.clips{grid-template-columns:repeat(2,minmax(0,1fr))}.go{left:12px;bottom:12px}}
+  @media (max-width:560px){.clips{grid-template-columns:1fr}}
+</style>
