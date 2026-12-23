@@ -18,7 +18,7 @@ const tilt = [-1.6, 1.4, -1, 1.8, -1.4, 1.2, -1.8, 1, -1.2, 1.6];
         <li class="film">
           <div class="paper print fr" style={`transform:rotate(${tilt[i]}deg)`}>
             <div class="scr">
-              <video src={`/motion/logo/${f.slug}.mp4`} poster={`/motion/logo/${f.slug}.webp`} preload="none" playsinline muted width="1280" height="720" aria-label={`${f.name} logo animation, ${secs(f.secs)}`}></video>
+              <video src={`/motion/${k.dir}/${f.slug}.mp4`} poster={`/motion/${k.dir}/${f.slug}.webp`} preload="none" playsinline muted width="1280" height="720" aria-label={`${f.name} logo animation, ${secs(f.secs)}`}></video>
               <button class="go" type="button" aria-label={`Play the ${f.name} logo animation with sound`}>
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
                 <span>{secs(f.secs)}</span>
@@ -37,26 +37,7 @@ const tilt = [-1.6, 1.4, -1, 1.8, -1.4, 1.2, -1.8, 1, -1.2, 1.6];
     </ol>
   </section>
 </Base>
-<script>
-  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const all = [...document.querySelectorAll('.film')];
-  const stopOthers = (keep) => all.forEach((f) => { const v = f.querySelector('video'); if (v !== keep && !v.paused) { v.pause(); } });
-  all.forEach((f) => {
-    const v = f.querySelector('video'), go = f.querySelector('.go'), scr = f.querySelector('.scr');
-    let watching = false;
-    // Preview: silent, only on a real hover, nothing is downloaded until then.
-    if (fine) {
-      scr.addEventListener('pointerenter', () => { if (watching) return; v.muted = true; v.loop = true; v.play().catch(() => {}); });
-      scr.addEventListener('pointerleave', () => { if (watching) return; v.pause(); v.currentTime = 0; });
-    }
-    go.addEventListener('click', () => {
-      stopOthers(v); watching = true;
-      v.loop = false; v.muted = false; v.controls = true; v.currentTime = 0;
-      f.classList.add('on'); v.play().catch(() => {}); v.focus();
-    });
-    v.addEventListener('ended', () => { if (watching) { watching = false; f.classList.remove('on'); v.controls = false; v.muted = true; go.focus(); } });
-  });
-</script>
+<script>import '../../scripts/films.js';</script>
 <style>
   .top{padding-top:clamp(48px,6vw,96px)}
   .back{display:inline-block;font-size:15px}

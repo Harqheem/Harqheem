@@ -12,8 +12,17 @@ export const logoFilms = [
   { slug: 'uncoil', name: 'Uncoil', secs: 8, how: 'Character animation', hand: 'stretch it out', line: 'A striped figure stretches through the letters of the name, for a daily stretching app.' },
   { slug: 'handsel', name: 'Handsel', secs: 8, how: 'Handwriting in ink', hand: 'signed in wet ink', line: 'A pen signs the name in wet ink, for a tool that handles client contracts and deposits.' },
 ];
-const total = logoFilms.reduce((s, f) => s + f.secs, 0);
+export const explainerFilms = [
+  { slug: 'kawo', name: 'Kawo', secs: 60, voice: 'Voiceover', hand: 'the barcode becomes the city', line: 'A delivery app. Buyer, rider and seller each ask one question about a parcel, and the barcode on its label becomes the city that answers them.', work: '/work/kawo/' },
+  { slug: 'orgi', name: 'Orgi', secs: 64.5, voice: 'Voiceover', hand: 'nine steps, one huge shelf', line: 'Next-day shopping. One huge shelf of small rooms walks through an order in nine steps, from search to opening the box.', work: '/work/orgi/' },
+  { slug: 'ledgerly', name: 'Ledgerly', secs: 47.5, voice: 'Voiceover', hand: 'one till roll, start to end', line: 'Expense tracking that works offline. One till roll runs through the whole film, from a paper receipt to the monthly total.', work: '/work/ledgerly/' },
+  { slug: 'escrowbridge', name: 'EscrowBridge', secs: 58.5, voice: 'Voiceover', hand: 'held, released or disputed', line: 'Escrow for freelance work. The story happens inside an engraved banknote that is held, released or disputed in milestones.', work: '/work/escrowbridge/' },
+  { slug: 'speedy', name: 'Speedy Card Lister AI', secs: 42.5, voice: 'Music, no voiceover', hand: 'up to a hundred cards at once', line: 'Lists trading cards for sale from their photos. Everything in the film is a card, up to a hundred of them at once. I worked on this product as its product designer.', work: '/work/speedy/' },
+];
+const sum = (a) => Math.round(a.reduce((s, f) => s + f.secs, 0));
+const total = sum(logoFilms);
 export const kinds = [
-  { slug: 'logo-animations', name: 'Logo animations', hand: 'ten logos, five to nine seconds each', films: logoFilms, blurb: `Ten short films, ${Math.round(total)} seconds in all: each one starts from what the product does and ends on its logo.` },
+  { slug: 'logo-animations', name: 'Logo animations', dir: 'logo', hand: 'ten logos, five to nine seconds each', picks: ['quad', 'longstem', 'haske'], films: logoFilms, blurb: `Ten short films, ${total} seconds in all: each one starts from what the product does and ends on its logo.` },
+  { slug: 'product-explainers', name: 'Product explainers', dir: 'explainers', hand: 'one idea, one film', picks: ['ledgerly', 'kawo', 'speedy'], films: explainerFilms, blurb: `Five films, about ${Math.round(sum(explainerFilms) / 60)} minutes in all. Each one takes a single idea from the product and builds the whole film around it.` },
 ];
 export const secs = (s) => `${Number.isInteger(s) ? s : s.toFixed(1)} s`;
