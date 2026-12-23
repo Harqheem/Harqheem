@@ -137,7 +137,7 @@ export const projects = [
     scope: '9-screen receiving flow, 13 more desktop pages, 9 phone screens, 7 system states, design system, prototype',
     theme: { bg: '#F7F7F8', ink: '#17181A', accent: '#0B5A73', soft: '#FFFFFF', deep: '#17181A' },
     font: { family: 'Hanken Grotesk', weight: 600, track: '-0.022em' },
-    cover: 5, count: 15,
+    dribbble: D(28004838), cover: 5, count: 15,
     alts: ['Six perfumes, each with its own count', 'Counting a short box: 8 of 24 bottles on the phone', 'Receiving a delivery in the stock table on a laptop', 'The row close-up: a whole-number check where the slip happens', 'Resto', 'Check delivery: 79 units ready to add', 'Counting Lekki Rain: 16 short, kept on order', 'A product page with stock across shops', 'Whole numbers only: 1.2 becomes 12', 'Labels printed for the units just added', 'The receiving flow, one piece at a time', 'The stockroom phone app', 'In the stockroom, one hand holds the box', 'Type: Hanken Grotesk, set tight', 'Greys do most of the work: colour, icons and controls'],
     problem: ['A box arrives with six products in it. If the software opens them one at a time, the person holding the box loses their place and repeats the same steps six times. Short deliveries, broken bottles and typing slips all happen in the same five minutes.'],
     audience: [['Shop staff', 'Receive a box with one hand on it and the other on the keyboard.'], ['Stockroom staff', 'Count on a phone, often with no signal.'], ['Managers', 'Follow orders, counts and transfers across shops.']],
