@@ -576,7 +576,7 @@ export const hands = {
   ledgerly: 'works without signal', orgi: 'next-day, even on bad days', pitchpulse: 'matchday, live',
   kawo: 'quiet until it matters', resto: 'a whole delivery, one click', sobo: 'pour yourself a zobo', ikoko: 'throw a pot, then fire it', salient: 'hold the harbour',
 };
-export const img = (p, i, small = false) => `/work/${p.slug}/${String(i).padStart(2, '0')}${small ? '-s' : ''}.webp`;
+export const img = (p, i, small = false) => `/work/${p.slug}/${String(i).padStart(2, '0')}${small ? '-s' : ''}.webp?v=2`;
 export const fontsHref = () => {
   const fams = {};
   for (const p of projects) {
