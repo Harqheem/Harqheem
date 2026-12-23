@@ -17,7 +17,7 @@ export const explainerFilms = [
   { slug: 'orgi', name: 'Orgi', secs: 64.5, voice: 'Voiceover', hand: 'nine steps, one huge shelf', line: 'Next-day shopping. One huge shelf of small rooms walks through an order in nine steps, from search to opening the box.', work: '/work/orgi/' },
   { slug: 'ledgerly', name: 'Ledgerly', secs: 47.5, voice: 'Voiceover', hand: 'one till roll, start to end', line: 'Expense tracking that works offline. One till roll runs through the whole film, from a paper receipt to the monthly total.', work: '/work/ledgerly/' },
   { slug: 'escrowbridge', name: 'EscrowBridge', secs: 58.5, voice: 'Voiceover', hand: 'held, released or disputed', line: 'Escrow for freelance work. The story happens inside an engraved banknote that is held, released or disputed in milestones.', work: '/work/escrowbridge/' },
-  { slug: 'speedy', name: 'Speedy Card Lister AI', secs: 42.5, voice: 'Music, no voiceover', hand: 'up to a hundred cards at once', line: 'Lists trading cards for sale from their photos. Everything in the film is a card, up to a hundred of them at once. I worked on this product as its product designer.', work: '/work/speedy/' },
+  { slug: 'speedy', name: 'Speedy Card Lister AI', secs: 42.5, voice: 'Music, no voiceover', hand: 'up to a hundred cards at once', line: 'Sports cards listed for sale straight from their photos: the AI reads each card, fills in the details and lists it on eBay, Shopify or both. Everything in the film is a card, up to a hundred of them at once.', work: '/work/speedy/' },
 ];
 const sum = (a) => Math.round(a.reduce((s, f) => s + f.secs, 0));
 const total = sum(logoFilms);
