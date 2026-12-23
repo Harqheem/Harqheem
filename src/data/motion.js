@@ -18,11 +18,13 @@ export const explainerFilms = [
   { slug: 'ledgerly', name: 'Ledgerly', secs: 47.5, voice: 'Voiceover', hand: 'one till roll, start to end', line: 'Expense tracking that works offline. One till roll runs through the whole film, from a paper receipt to the monthly total.', work: '/work/ledgerly/' },
   { slug: 'escrowbridge', name: 'EscrowBridge', secs: 58.5, voice: 'Voiceover', hand: 'held, released or disputed', line: 'Escrow for freelance work. The story happens inside an engraved banknote that is held, released or disputed in milestones.', work: '/work/escrowbridge/' },
   { slug: 'speedy', name: 'Speedy Card Lister AI', secs: 42.5, voice: 'Music, no voiceover', hand: 'up to a hundred cards at once', line: 'Sports cards listed for sale straight from their photos: the AI reads each card, fills in the details and lists it on eBay, Shopify or both. Everything in the film is a card, up to a hundred of them at once.', work: '/work/speedy/' },
+  { slug: 'haske', name: 'Haske', secs: 69.9, voice: 'Voiceover', hand: 'hours, not percentages', line: 'Home solar and battery. A battery percentage breaks into hours, so you can see whether the lights will last until sunrise.', work: '/work/haske/' },
 ];
+export const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const sum = (a) => Math.round(a.reduce((s, f) => s + f.secs, 0));
 const total = sum(logoFilms);
 export const kinds = [
   { slug: 'logo-animations', name: 'Logo animations', dir: 'logo', hand: 'ten logos, five to nine seconds each', picks: ['quad', 'longstem', 'haske'], films: logoFilms, blurb: `Ten short films, ${total} seconds in all: each one starts from what the product does and ends on its logo.` },
-  { slug: 'product-explainers', name: 'Product explainers', dir: 'explainers', hand: 'one idea, one film', picks: ['ledgerly', 'kawo', 'speedy'], films: explainerFilms, blurb: `Five films, about ${Math.round(sum(explainerFilms) / 60)} minutes in all. Each one takes a single idea from the product and builds the whole film around it.` },
+  { slug: 'product-explainers', name: 'Product explainers', dir: 'explainers', hand: 'one idea, one film', picks: ['ledgerly', 'kawo', 'speedy'], films: explainerFilms, blurb: `${words[explainerFilms.length]} films, about ${Math.round(sum(explainerFilms) / 60)} minutes in all. Each one takes a single idea from the product and builds the whole film around it.` },
 ];
 export const secs = (s) => `${Number.isInteger(s) ? s : s.toFixed(1)} s`;
