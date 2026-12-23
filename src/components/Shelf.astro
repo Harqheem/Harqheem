@@ -1,10 +1,11 @@
 ---
-import { projects, hands } from '../data/projects.js';
+import { projects, hands, word, total } from '../data/projects.js';
 // Each spine is styled like the product it holds (from the Scrapbook design in Figma).
 const S = {
   speedy:       { bg: '#2C2766', fg: '#FAF9F6', f: 'serif-b', w: 59, h: 440 },
   consmmefs:    { bg: '#2A36B8', fg: '#FAF9F6', f: 'caps', w: 51, h: 402 },
   rideon:       { bg: '#5B5BE0', fg: '#FAF9F6', f: 'hand', w: 67, h: 468 },
+  resto:        { bg: '#0B5A73', fg: '#FAF9F6', f: 'caps', w: 53, h: 414 },
   escrowbridge: { bg: '#D3EBDF', fg: '#1D5B45', f: 'mono', w: 47, h: 384, r: -1.5, edge: true },
   haske:        { bg: '#EF8A3C', fg: '#1B1815', f: 'serif-i', w: 57, h: 420 },
   tirela:       { bg: '#4A2040', fg: '#FAF9F6', f: 'serif-b', w: 65, h: 456 },
@@ -19,10 +20,12 @@ const S = {
   ikoko:        { bg: '#B2472B', fg: '#FAF9F6', f: 'serif-b', w: 55, h: 418 },
   salient:      { bg: '#17120E', fg: '#F0A23B', f: 'caps', w: 69, h: 452 },
 };
+// Handwritten notes under a few spines, keyed by project so they follow it when the order changes.
+const under = { escrowbridge: ['money that has<br>to arrive', -3], egbe: ['facts, not<br>WhatsApp', 2], ikoko: ['throw a pot<br>in 3D!', -4] };
 const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
 ---
 <div class="shelf">
-  <div class="scroller" tabindex="0" role="region" aria-label="The shelf: all sixteen projects">
+  <div class="scroller" tabindex="0" role="region" aria-label={`The shelf: all ${word(total)} projects`}>
     <div class="stage">
       <img class="cut ball" src="/cut/ball.webp" alt="" width="320" height="313" loading="lazy">
       <ol class="spines">
@@ -34,6 +37,12 @@ const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
               <span class="dot" aria-hidden="true"></span>
               <span class="sr">: {p.title}</span>
             </a>
+            {under[p.slug] && (
+              <div class="under" aria-hidden="true">
+                <svg viewBox="0 0 30 46"><path pathLength="1" class="pen" stroke-width="2.5" d="M16 44c-4-14-4-28-1-40m0 0L6 14m9-10 9 10"/></svg>
+                <p class="hand" set:html={under[p.slug][0]} style={`transform:rotate(${under[p.slug][1]}deg)`}></p>
+              </div>
+            )}
           </li>
         ); })}
       </ol>
@@ -41,16 +50,10 @@ const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
       <svg class="plank" viewBox="0 0 1248 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="pen" style="stroke:var(--ink)" stroke-width="4" d="M2 4.9C200 2.9 420 6.9 640 3.9s400 3 606 0"/></svg>
       <p class="hand start" aria-hidden="true">start here!</p>
       <svg class="arr a-start" viewBox="0 0 40 56" aria-hidden="true"><path pathLength="1" class="pen" stroke-width="2.5" d="M8 4c10 14 16 30 14 48m0 0L12 42m10 10 10-12"/></svg>
-      {[['money that has<br>to arrive', 4], ['facts, not<br>WhatsApp', 9], ['throw a pot<br>in 3D!', 15]].map(([t, n], k) => (
-        <div class={`under u${k}`} aria-hidden="true">
-          <svg viewBox="0 0 30 46"><path pathLength="1" class="pen" stroke-width="2.5" d="M16 44c-4-14-4-28-1-40m0 0L6 14m9-10 9 10"/></svg>
-          <p class="hand" set:html={t}></p>
-        </div>
-      ))}
     </div>
   </div>
   <div class="caps">
-    <p class="cap">Fig. 2 — The shelf. 16 picked from 50+ projects, newest on the left.</p>
+    <p class="cap">Fig. 2 — The shelf. {total} picked from 50+ projects.</p>
     <p class="cap"><span class="h-desk">Hover a spine to pull it out</span><span class="h-touch">Swipe along the shelf, tap a spine to open it</span></p>
   </div>
 </div>
@@ -59,10 +62,10 @@ const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
   .scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:150px 0 170px;margin:-150px 0 0}
   .scroller:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   .stage{position:relative;width:1248px;margin:0 auto;height:640px;display:flex;align-items:flex-end;gap:4px;padding:0 0 0 0}
-  .ball{width:120px;height:auto;margin-bottom:6px;flex:none}
-  .can{width:104px;height:auto;margin-bottom:6px;flex:none;margin-left:4px}
-  .spines{list-style:none;display:flex;align-items:flex-end;gap:4px;height:100%;padding-bottom:6px}
-  .spines li{width:var(--w);height:var(--h);transform:rotate(var(--r));transform-origin:bottom center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .ball{width:100px;height:auto;margin-bottom:6px;flex:none}
+  .can{width:92px;height:auto;margin-bottom:6px;flex:none;margin-left:4px}
+  .spines{list-style:none;display:flex;align-items:flex-end;gap:3px;height:100%;padding-bottom:6px}
+  .spines li{position:relative;width:var(--w);height:var(--h);transform:rotate(var(--r));transform-origin:bottom center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
   .spines li.out{transform:translateY(-34px) rotate(var(--r))}
   .spines li:hover,.spines li:focus-within{transform:translateY(-34px) rotate(0)}
   .spines li.out .spine{box-shadow:0 20px 20px rgba(26,20,13,.25)}
@@ -81,12 +84,9 @@ const label = (p) => (p.short || p.name).replace('Card Lister AI', '').trim();
   .start{position:absolute;left:114px;top:4px;font-size:32px;transform:rotate(4deg);white-space:nowrap;transition:translate .45s cubic-bezier(.2,.7,.2,1)}
   .arr{position:absolute;width:40px;height:56px;overflow:visible}
   .a-start{left:154px;top:42px;transition:translate .45s cubic-bezier(.2,.7,.2,1)}
-  .under{position:absolute;top:calc(100% + 16px);display:flex;flex-direction:column;align-items:flex-start}
+  .under{position:absolute;top:calc(100% + 16px);left:calc(50% - 39px);display:flex;flex-direction:column;align-items:flex-start;white-space:nowrap}
   .under svg{width:30px;height:46px;overflow:visible;margin-left:24px}
   .under p{font-size:32px;line-height:1;margin-top:4px}
-  .u0{left:327px}.u0 p{transform:rotate(-3deg)}
-  .u1{left:642px}.u1 p{transform:rotate(2deg)}
-  .u2{left:1020px}.u2 p{transform:rotate(-4deg)}
   .caps{display:flex;justify-content:space-between;gap:24px;margin-top:0}
   .h-touch{display:none}
   @media (hover:none){.h-desk{display:none}.h-touch{display:inline}}

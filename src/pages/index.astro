@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Shelf from '../components/Shelf.astro';
 import Card from '../components/Card.astro';
-import { projects, img } from '../data/projects.js';
+import { projects, img, word, total } from '../data/projects.js';
 import { principles } from '../data/site.js';
 const by = (s) => projects.find((p) => p.slug === s);
 const speedy = by('speedy'), haske = by('haske'), kanti = by('kanti');
 const pinned = [['consmmefs', -3, 0], ['rideon', 2, 14], ['escrowbridge', -2, 0]];
-const notes = { 0: '20,000+ users!', 8: 'no more WhatsApp', 9: 'works offline', 14: 'with a kiln' };
+const notes = { speedy: '20,000+ users!', egbe: 'no more WhatsApp', ledgerly: 'works offline', ikoko: 'with a kiln' };
 const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, i, true)} 1200w, ${img(p, i)} 2400w` });
 ---
 <Base>
@@ -42,14 +42,14 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
           <p class="hand n-haske">speaks in hours,<br>not percentages ↓</p>
         </div>
       </div>
-      <p class="cap fig1">Fig. 1 — Bits of four projects, pinned up. Sixteen favourites are on the shelf below.</p>
+      <p class="cap fig1">Fig. 1 — Bits of four projects, pinned up. {word(total, true)} favourites are on the shelf below.</p>
     </div>
   </section>
 
   <!-- Shelf -->
   <section class="wrap sec" id="shelf" aria-labelledby="shelf-t">
     <header class="head">
-      <div><p class="kicker">the shelf ↓</p><h2 class="title" id="shelf-t">Sixteen products, <em>one shelf.</em></h2></div>
+      <div><p class="kicker">the shelf ↓</p><h2 class="title" id="shelf-t">{word(total, true)} products, <em>one shelf.</em></h2></div>
       <p class="intro">Every spine is a product, coloured by the product itself. Pull one out and it opens into the full story: the problem, the decisions and the screens.</p>
     </header>
     <Shelf />
@@ -59,7 +59,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   <section class="wrap sec" aria-labelledby="pin-t">
     <header class="head">
       <div><p class="kicker">pinned up ↓</p><h2 class="title" id="pin-t">Four projects, <em>up close.</em></h2></div>
-      <p class="hand n-twelve" aria-hidden="true">(the other twelve are in<br>the notebook further down)</p>
+      <p class="hand n-twelve" aria-hidden="true">(the other {word(total - 4)} are in<br>the notebook further down)</p>
     </header>
     <div class="board">
       <span class="tape b-t1"></span><span class="tape b-t2"></span>
@@ -92,7 +92,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   <!-- Notebook -->
   <section class="wrap sec" aria-labelledby="nb-t">
     <header class="head nb-head">
-      <div><p class="kicker">the notebook ↓</p><h2 class="title" id="nb-t">Sixteen picks, <em>written down.</em></h2></div>
+      <div><p class="kicker">the notebook ↓</p><h2 class="title" id="nb-t">{word(total, true)} picks, <em>written down.</em></h2></div>
       <div class="nb-intro">
         <p class="intro">Every project listed the same way: what it does and where it lives. Pick a line to open it.</p>
         <a class="paper print nb-kanti" href="/work/kanti/" tabindex="-1" aria-hidden="true" style="transform:rotate(6deg)"><span class="tape" style="left:30%;top:-14px;width:80px"></span><img src={img(kanti, kanti.cover, true)} alt="" width="1200" height="900" loading="lazy"></a>
@@ -100,7 +100,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
     </header>
     <div class="nb paper">
       <span class="holes" aria-hidden="true">{Array.from({ length: 7 }).map(() => <i></i>)}</span>
-      <div class="nb-top"><p class="hand nb-title">A few things I’ve designed</p><p class="cap">Lagos · 16 of 50+</p></div>
+      <div class="nb-top"><p class="hand nb-title">A few things I’ve designed</p><p class="cap">Lagos · {total} of 50+</p></div>
       <ol class="rows">
         {projects.map((p, i) => (
           <li>
@@ -110,7 +110,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
               <span class="what">{p.title}</span>
               <span class="mono fs">{p.tags.slice(0, 3).join(' · ')}</span>
             </a>
-            {notes[i] && <span class="mnote" aria-hidden="true"><svg viewBox="0 0 40 20"><path pathLength="1" class="pen" stroke-width="2.5" d="M38 10c-10-2-22-1-34 0m0 0 8-7m-8 7 8 7"/></svg><span class="hand">{notes[i]}</span></span>}
+            {notes[p.slug] && <span class="mnote" aria-hidden="true"><svg viewBox="0 0 40 20"><path pathLength="1" class="pen" stroke-width="2.5" d="M38 10c-10-2-22-1-34 0m0 0 8-7m-8 7 8 7"/></svg><span class="hand">{notes[p.slug]}</span></span>}
           </li>
         ))}
       </ol>

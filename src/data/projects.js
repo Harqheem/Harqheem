@@ -129,7 +129,36 @@ export const projects = [
     learned: 'Repeat behaviour deserves its own design. Treating the commute as a set-up-once object changed the whole booking flow.',
   },
   {
-    slug: 'escrowbridge', n: '04', name: 'EscrowBridge', tier: 'flagship',
+    slug: 'resto', n: '04', name: 'Resto', tier: 'product',
+    title: 'Add a whole delivery to stock in one go',
+    summary: 'Stock software for shops that sell perfume and jewellery. The stock table turns into the receiving sheet, checks each number as it is typed, and adds a whole delivery with one click.',
+    tags: ['Inventory', 'Web app', 'Mobile app'],
+    platforms: 'Web app (desktop) · Stockroom app (phone)',
+    scope: '9-screen receiving flow, 13 more desktop pages, 9 phone screens, 7 system states, design system, prototype',
+    theme: { bg: '#F7F7F8', ink: '#17181A', accent: '#0B5A73', soft: '#FFFFFF', deep: '#17181A' },
+    font: { family: 'Hanken Grotesk', weight: 600, track: '-0.022em' },
+    cover: 5, count: 15,
+    alts: ['Six perfumes, each with its own count', 'Counting a short box: 8 of 24 bottles on the phone', 'Receiving a delivery in the stock table on a laptop', 'The row close-up: a whole-number check where the slip happens', 'Resto', 'Check delivery: 79 units ready to add', 'Counting Lekki Rain: 16 short, kept on order', 'A product page with stock across shops', 'Whole numbers only: 1.2 becomes 12', 'Labels printed for the units just added', 'The receiving flow, one piece at a time', 'The stockroom phone app', 'In the stockroom, one hand holds the box', 'Type: Hanken Grotesk, set tight', 'Greys do most of the work: colour, icons and controls'],
+    problem: ['A box arrives with six products in it. If the software opens them one at a time, the person holding the box loses their place and repeats the same steps six times. Short deliveries, broken bottles and typing slips all happen in the same five minutes.'],
+    audience: [['Shop staff', 'Receive a box with one hand on it and the other on the keyboard.'], ['Stockroom staff', 'Count on a phone, often with no signal.'], ['Managers', 'Follow orders, counts and transfers across shops.']],
+    research: 'I drew receiving three ways: a window for each product, a panel beside the table, and the table itself. Then I walked the same three-product delivery through each one and counted the steps. The table needed the fewest: 2 clicks and 1 confirmation, against 3 clicks and 3 confirmations for the window and 4 and 3 for the side panel, and it never leaves the screen. These are steps counted from the prototypes, not measured times.',
+    decisions: [
+      { t: 'The table is the form', p: 'Pick the order that arrived and two columns appear: what you received, and where that leaves the shelf. Product, stock level and reorder point are already on the row, so the only thing to type is what came in.', img: 3 },
+      { t: 'Mistakes show up where they happen', p: '1.2 bottles is a slip of the finger. The row says so and offers 12, and the bar points back to it. Short and low deliveries are normal, so they get a note and never block; only a number that cannot be right stops the confirm.', img: 9 },
+      { t: 'A short line needs an answer', p: 'Only 8 of 24 bottles of Lekki Rain came, so the row asks what to do with the other 16: keep them on order, claim them or close the line. Orders stop staying half open.', img: 7 },
+      { t: 'One confirm, and Undo after', p: 'People check a delivery once, at the end. The bar adds it up first and shows what will change, the click is locked while it runs, and Undo takes back the whole delivery for ten seconds. Units that did not come stay on the order.', img: 6 },
+    ],
+    states: ['Nothing entered yet: Confirm is off, and leaving asks nothing', 'A number to fix: the bar names the product and jumps to it', 'Ready: what will change, shown before the click', 'Adding: locked, so a second click does nothing', 'Added: Undo for ten seconds, labels ready to print', 'Leaving early: save a draft or discard, with the numbers still in view', 'On the phone with no signal: counting carries on and syncs later'],
+    system: {
+      palette: [['#F7F7F8', 'Mist'], ['#17181A', 'Ink'], ['#0B5A73', 'Action blue'], ['#875000', 'Low'], ['#B3261E', 'Out']],
+      type: 'Hanken Grotesk throughout: 13/18 for the interface, 20/26 for titles, tight tracking, tabular figures.',
+      note: 'Grey first: in stock is plain text, and only low and out get a colour, so problems are easy to find.',
+    },
+    tests: [['A six-product delivery with two mistakes is quick to receive', 'Time each step with shop staff'], ['People notice “16 short” without being told', 'Watch whether they act on it unprompted'], ['Ten seconds is long enough to undo', 'Same session, ask them to undo a delivery'], ['The phone screens work in a real stockroom', 'Try them with gloves and in poor light']],
+    learned: 'The best form was the table people already look at. Moving receiving into it removed more steps than any amount of polish on a separate window.',
+  },
+  {
+    slug: 'escrowbridge', n: '05', name: 'EscrowBridge', tier: 'flagship',
     title: 'Getting Nigerian freelancers paid the moment work is approved',
     summary: 'Milestone escrow for deals that start in a WhatsApp chat. The client funds a link without making an account; the freelancer sees where every naira sits until it lands in their bank.',
     tags: ['Fintech', 'Mobile app', 'Checkout', 'Website'],
@@ -168,7 +197,7 @@ export const projects = [
     learned: 'Crowded usually means unsure. Each time the Home hero felt busy, the fix was deciding what mattered most, not polishing more.',
   },
   {
-    slug: 'haske', n: '05', name: 'Haske', tier: 'flagship',
+    slug: 'haske', n: '06', name: 'Haske', tier: 'flagship',
     title: 'Solar monitoring that speaks in hours, not percentages',
     summary: 'An owner app and an installer console for Nigerian homes running solar, batteries, a weak grid and an old generator. The battery is a time, not a number.',
     tags: ['Climate tech', 'Mobile app', 'Dashboard'],
@@ -207,7 +236,7 @@ export const projects = [
     learned: 'The most useful references were outside the category. Nothing in solar looked like the answer; fitness and finance apps did.',
   },
   {
-    slug: 'tirela', n: '06', name: 'Tirela', tier: 'flagship',
+    slug: 'tirela', n: '07', name: 'Tirela', tier: 'flagship',
     title: 'Every load, from gate to signature, on one record',
     summary: 'Fleet and trip management for mid-size Nigerian hauliers: an exception-first control room, an offline-first driver app and a tracking link for the receiver.',
     tags: ['Logistics', 'Dashboard', 'Android app'],
@@ -247,7 +276,7 @@ export const projects = [
     learned: 'The truck, not the dashboard, is the unit of work. Once every surface showed the same trip strip, most of the screens wrote themselves.',
   },
   {
-    slug: 'kanti', n: '07', name: 'Kanti', tier: 'flagship',
+    slug: 'kanti', n: '08', name: 'Kanti', tier: 'flagship',
     title: 'Many makers, one basket, paid only when it is right',
     summary: 'A marketplace for Nigerian makers built on held payment, one delivery for a basket from many sellers, and honest listings.',
     tags: ['E-commerce', 'Mobile apps', 'Trust console'],
@@ -287,7 +316,7 @@ export const projects = [
     learned: 'Trust is a layout problem as much as a policy. Where the word "held" sits on the screen changes whether anyone believes it.',
   },
   {
-    slug: 'quad', n: '08', name: 'Quad', tier: 'flagship',
+    slug: 'quad', n: '09', name: 'Quad', tier: 'flagship',
     title: 'A university record every student can see',
     summary: 'A student app and a staff workspace that turn registration, results and transcripts into a timetable you can read, with every step and every person named.',
     tags: ['Edtech', 'Mobile app', 'Staff web app'],
@@ -327,7 +356,7 @@ export const projects = [
     learned: 'The best reference was a train timetable. Students already know how to read one.',
   },
   {
-    slug: 'egbe', n: '09', name: 'Ẹgbẹ́', tier: 'flagship',
+    slug: 'egbe', n: '10', name: 'Ẹgbẹ́', tier: 'flagship',
     title: 'Pick the team on facts, not WhatsApp',
     summary: 'Team and athlete management for semi-pro and academy football clubs, starting with women\u2019s clubs in Nigeria. Privacy is decided at the moment of sharing.',
     tags: ['Sports tech', 'Mobile apps', 'Staff console'],
@@ -367,7 +396,7 @@ export const projects = [
     learned: 'In health products the privacy design is the product. Showing who sees what at the moment of check-in mattered more than any chart.',
   },
   {
-    slug: 'ledgerly', n: '10', name: 'Ledgerly', tier: 'product',
+    slug: 'ledgerly', n: '11', name: 'Ledgerly', tier: 'product',
     title: 'An expense logger that works the same with or without signal',
     summary: 'Log an expense in under ten seconds and always know where it lives: on this device, or safely synced.',
     tags: ['Personal finance', 'iOS app'],
@@ -398,7 +427,7 @@ export const projects = [
     learned: 'Ask for options, not fixes. "I\u2019m not feeling it" produced better work once it became two real directions side by side.',
   },
   {
-    slug: 'orgi', n: '11', name: 'Orgi', tier: 'product',
+    slug: 'orgi', n: '12', name: 'Orgi', tier: 'product',
     title: 'Next-day shopping for Lagos and Abuja, including the bad days',
     summary: 'A shopping app built around one promise, next-day delivery, and designed as carefully for the declined card and the missed courier as for the happy path.',
     tags: ['E-commerce', 'iOS app', 'Web'],
@@ -429,7 +458,7 @@ export const projects = [
     learned: 'A pivot leaves debt in the system. The fastest fix was at token level, not screen by screen.',
   },
   {
-    slug: 'pitchpulse', n: '12', name: 'PitchPulse', tier: 'product',
+    slug: 'pitchpulse', n: '13', name: 'PitchPulse', tier: 'product',
     title: 'A live matchday hub for football fans',
     summary: 'Scores, lineups, stats and expected goals for fans who follow a match on a second screen. An unofficial fan concept using real crests and freely licensed photos.',
     tags: ['Sports', 'Web app', 'Mobile'],
@@ -457,7 +486,7 @@ export const projects = [
     learned: 'Real content changes design decisions. Real crests forced a white Tottenham mark on the dark UI and better spacing for long names.',
   },
   {
-    slug: 'kawo', n: '13', name: 'Kawo', tier: 'product',
+    slug: 'kawo', n: '14', name: 'Kawo', tier: 'product',
     title: 'Bike dispatch for Lagos sellers, quiet until it matters',
     summary: 'On-demand bike delivery for Instagram and WhatsApp sellers: a sender app, a rider app and a tracking page that opens from a WhatsApp link. Plus the marketing site.',
     tags: ['Logistics', 'Mobile apps', 'Website'],
@@ -485,7 +514,7 @@ export const projects = [
     learned: 'Colour is louder when there is less of it. Moving to grey made the one yellow rider on the map the most important thing on the screen.',
   },
   {
-    slug: 'sobo', n: '14', name: 'Sobo', tier: 'lab', lab: '/lab/sobo/',
+    slug: 'sobo', n: '15', name: 'Sobo', tier: 'lab', lab: '/lab/sobo/',
     title: 'An interactive soda brand site you can pour',
     summary: 'A drinks brand built on West African flavours: zobo, chapman, ginger, kunu, baobab. Spin a can, crack it open, and watch the page repaint itself in the next flavour.',
     tags: ['Interactive', 'Brand website'],
@@ -501,7 +530,7 @@ export const projects = [
     craft: 'Five flavour themes from one set of tokens; every text pair passes AA; motion respects reduced-motion settings. Built in one file with no libraries.',
   },
   {
-    slug: 'ikoko', n: '15', name: 'Ìkòkò', tier: 'lab', lab: '/lab/ikoko/',
+    slug: 'ikoko', n: '16', name: 'Ìkòkò', tier: 'lab', lab: '/lab/ikoko/',
     title: 'Throw a pot on a 3D wheel, then fire it in the kiln',
     summary: 'A made-to-order pottery studio site where the hero is a live potter\u2019s wheel. Shape the clay, press a pattern, dip it in glaze and fire it.',
     tags: ['Interactive', '3D', 'Website'],
@@ -517,7 +546,7 @@ export const projects = [
     craft: 'Laterite field with AA text throughout, cobalt as the only accent, and an ember theme for kiln mode. Tested in a headless browser; not yet on a range of real phones.',
   },
   {
-    slug: 'salient', n: '16', name: 'Salient', tier: 'lab', lab: '/lab/salient/',
+    slug: 'salient', n: '17', name: 'Salient', tier: 'lab', lab: '/lab/salient/',
     title: 'A war game landing page with a thermal scope',
     summary: 'An original squad war game: one night on the Kessar coast, 2041. Sweep a thermal lens across the page, declassify the briefing and pack a kit where every kilo slows you down.',
     tags: ['Interactive', 'Game', 'Landing page'],
@@ -534,6 +563,9 @@ export const projects = [
   },
 ];
 
+const W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+export const word = (n, cap = false) => { const w = W[n] || String(n); return cap ? w[0].toUpperCase() + w.slice(1) : w; };
+export const total = projects.length;
 export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
 // Handwritten captions used on polaroids and prints.
@@ -542,7 +574,7 @@ export const hands = {
   escrowbridge: 'paid the moment work is approved', haske: 'hours, not percentages', tirela: 'gate to signature, one record',
   kanti: 'many makers, one basket', quad: 'every student’s record', egbe: 'facts, not WhatsApp',
   ledgerly: 'works without signal', orgi: 'next-day, even on bad days', pitchpulse: 'matchday, live',
-  kawo: 'quiet until it matters', sobo: 'pour yourself a zobo', ikoko: 'throw a pot, then fire it', salient: 'hold the harbour',
+  kawo: 'quiet until it matters', resto: 'a whole delivery, one click', sobo: 'pour yourself a zobo', ikoko: 'throw a pot, then fire it', salient: 'hold the harbour',
 };
 export const img = (p, i, small = false) => `/work/${p.slug}/${String(i).padStart(2, '0')}${small ? '-s' : ''}.webp`;
 export const fontsHref = () => {
