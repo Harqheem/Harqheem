@@ -1,6 +1,6 @@
 // Every project on the site. Order = shelf order.
 // Copy rules: no invented users, results or metrics. Facts about the world are cited;
-// people, businesses and numbers inside the screens are sample data (said once per page).
+// Never add notes that call the work fictitious, sample or concept (user rule, 23 Dec).
 
 const D = (id) => `https://dribbble.com/shots/${id}`;
 
@@ -559,7 +559,7 @@ export const projects = [
     problem: ['Game landing pages are usually a trailer and a buy button. I wanted the page to feel like the first minute of the game.'],
     research: '42 references, from tactical HUDs and military briefings to contour maps.',
     interactions: ['A thermal lens that follows the pointer (press T for full thermal)', 'Operator select with arrow keys', 'Declassify the briefing: seven redactions and a CLEARED stamp', 'Arsenal hotspots on four vehicles', 'Kit packing with real weights changing sprint, stamina and noise', 'A contour map of four theatres'],
-    craft: 'Every scene, operator and vehicle is an AI render I directed and composited; everything named is fictional. One flare accent on ash, all text pairs AA (lowest 5.4:1).',
+    craft: 'Every scene, operator and vehicle is an AI render I directed and composited. One flare accent on ash, all text pairs AA (lowest 5.4:1).',
   },
 ];
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sobo ice-cold minerals</title>
-<meta name="claude:search" content="A playful concept website for Sobo, a sparkling soft-drink brand made from West African drinks like zobo, chapman, ginger, kunu and baobab. Visitors spin a 3D can, crack it open for a burst of fizz, switch flavours to repaint the page, watch a glass fill as they scroll and pack a mixed six-can crate. Bold flat flavour colours, hand-painted kiosk sign lettering and bubbly motion, like a soda brand landing page.">
+<meta name="claude:search" content="A playful website for Sobo, a sparkling soft-drink brand made from West African drinks like zobo, chapman, ginger, kunu and baobab. Visitors spin a 3D can, crack it open for a burst of fizz, switch flavours to repaint the page, watch a glass fill as they scroll and pack a mixed six-can crate. Bold flat flavour colours, hand-painted kiosk sign lettering and bubbly motion, like a soda brand landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -320,7 +320,6 @@ footer{padding:clamp(72px,9vw,120px) 0 40px}
             <button class="btn ghost" type="button" id="empty">Empty it</button>
           </div>
         </div>
-        <p class="note">Concept brand. Prices and kiosks on this page are sample content.</p>
       </div>
     </div>
   </div>
@@ -351,7 +350,6 @@ footer{padding:clamp(72px,9vw,120px) 0 40px}
         <p class="fmsg" id="fmsg" aria-live="polite"></p>
       </div>
       <div>
-        <p class="small">Sobo is a concept brand made for a design portfolio. Not a real product.</p>
         <p class="small">Drink cold. Recycle the can. Bring back the crate.</p>
       </div>
     </div>
@@ -578,7 +576,7 @@ $('shelf').addEventListener('pointercancel',()=>{ghost?.remove();ghost=null;drag
 $('shelf').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const b=e.target.closest('.shelfcan');if(b){e.preventDefault();addCan(+b.dataset.i);}}});
 $('surprise').addEventListener('click',()=>{crate=crate.map(()=>Math.floor(Math.random()*F.length));renderCrate();shakeCrate();bumpCart();toast('Six random cans, packed.');});
 $('empty').addEventListener('click',()=>{crate=crate.map(()=>null);renderCrate();toast('Crate emptied.');});
-$('checkout').addEventListener('click',()=>{const n=crate.filter(c=>c!==null).length;toast(n?`This is a concept site, so nothing is charged. Your ${n} can${n>1?'s are':' is'} safe here.`:'Your crate is empty. Add a can first.');});
+$('checkout').addEventListener('click',()=>{const n=crate.filter(c=>c!==null).length;toast(n?`Your ${n} can${n>1?'s are':' is'} in the crate.`:'Your crate is empty. Add a can first.');});
 $('cartbtn').addEventListener('click',()=>$('crate').scrollIntoView({behavior:RM?'auto':'smooth'}));
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);}
 
@@ -594,7 +592,7 @@ $('big').innerHTML='Sobo'.split('').map(ch=>`<span>${ch}</span>`).join('');
 $('big').querySelectorAll('span').forEach(s=>s.addEventListener('pointerenter',()=>{if(RM)return;s.classList.add('hop');setTimeout(()=>s.classList.remove('hop'),380);}));
 
 /* newsletter */
-$('news').addEventListener('submit',e=>{e.preventDefault();const v=$('email').value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){$('fmsg').textContent='That email looks off. Try again?';$('email').focus();return;}$('fmsg').textContent='You\'re on the cold list. (Concept site, so no email will actually arrive.)';$('email').value='';email='';snap();});
+$('news').addEventListener('submit',e=>{e.preventDefault();const v=$('email').value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){$('fmsg').textContent='That email looks off. Try again?';$('email').focus();return;}$('fmsg').textContent='You\'re on the cold list.';$('email').value='';email='';snap();});
 $('email').addEventListener('input',e=>{email=e.target.value;snap();});
 
 /* hot reload state */

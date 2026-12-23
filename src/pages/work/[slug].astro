@@ -91,10 +91,6 @@ const tilt = (i) => [-1.4, 1.2, -0.8, 1.6][i % 4];
     {gallery.length > 0 && <section class="wrap gallery" aria-label="More screens">{gallery.map((i, k) => <figure class="paper print" style={`transform:rotate(${tilt(k + 1)}deg)`}><img {...pic(i)} sizes="(max-width:900px) 100vw, 50vw"></figure>)}</section>}
 
     <div class="wrap">
-      <p class="cap fine">
-        Names, people and figures inside the screens are sample data.
-        {p.dribbble && <> <a class="link" href={p.dribbble} target="_blank" rel="noopener">See the shots on Dribbble</a>.</>}
-      </p>
       <a class="next" href={`/work/${next.slug}/`}>
         <span class="kicker">next on the shelf ↓</span>
         <span class="serif nname">{next.name}</span>
@@ -120,7 +116,7 @@ const tilt = (i) => [-1.4, 1.2, -0.8, 1.6][i % 4];
   .facts dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline}
   .facts dt{font-size:26px}
   .facts dd{font-size:15px;line-height:1.5}
-  .cover{padding-top:clamp(96px,10vw,160px)}
+  .cover{padding-top:clamp(160px,16vw,260px)}
   .cover img{width:100%}
   .fc{font-size:32px;margin-top:22px;transform:rotate(-1.5deg);transform-origin:left}
   .blk{display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;padding-top:clamp(112px,11vw,176px);max-width:1100px}
@@ -157,8 +153,7 @@ const tilt = (i) => [-1.4, 1.2, -0.8, 1.6][i % 4];
   blockquote{font-size:clamp(30px,3.4vw,46px);line-height:1.15;letter-spacing:-.02em;position:relative;max-width:24ch}
   blockquote svg{display:block;width:70%;height:14px;margin-top:14px;overflow:visible}
   .gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,88px);padding-top:var(--sec)}
-  .fine{padding-top:clamp(96px,10vw,144px)}
-  .next{display:flex;flex-direction:column;gap:12px;text-decoration:none;padding-top:clamp(96px,10vw,160px)}
+  .next{display:flex;flex-direction:column;gap:12px;text-decoration:none;padding-top:clamp(160px,16vw,260px)}
   .nname{font-size:clamp(52px,8vw,120px);letter-spacing:-.04em;line-height:.95}
   .ntitle{font-size:20px;color:var(--ink-2)}
   .next:hover .nname{color:var(--pen)}

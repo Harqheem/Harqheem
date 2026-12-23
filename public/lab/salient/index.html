@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salient · Hold the harbour until dawn</title>
-<meta name="claude:search" content="Landing page for Salient, a fictional squad-based war video game set on a coast at night. Visitors scan the hero scene through a thermal sight, pick one of four operators, declassify a mission briefing, pack a field kit, inspect vehicles, explore a tactical terrain map and choose an edition. Dark cinematic look with realistic game renders, field-manual paper and signal orange, like a AAA shooter game website.">
+<meta name="claude:search" content="Landing page for Salient, a squad-based war video game set on a coast at night. Visitors scan the hero scene through a thermal sight, pick one of four operators, declassify a mission briefing, pack a field kit, inspect vehicles, explore a tactical terrain map and choose an edition. Dark cinematic look with realistic game renders, field-manual paper and signal orange, like a AAA shooter game website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -438,7 +438,7 @@ footer p{margin:16px 0 0;max-width:72ch}
   <div class="head rv"><div><span class="mono kick2">Editions</span><h2 class="disp">Choose your kit bag.</h2></div>
     <div class="plat" role="group" aria-label="Platform" id="plat"><button type="button" aria-pressed="true">PC</button><button type="button" aria-pressed="false">PlayStation 5</button><button type="button" aria-pressed="false">Xbox Series X|S</button></div></div>
   <div class="egrid" id="egrid"></div>
-  <p class="note mono">Sample prices for this concept. Every edition includes the closed beta.</p>
+  <p class="note mono">Every edition includes the closed beta.</p>
 </div></section>
 
 <section class="final" id="enlist">
@@ -460,7 +460,7 @@ footer p{margin:16px 0 0;max-width:72ch}
   <div>
     <a class="logo" href="#top" aria-label="Salient home"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 4h9l13 9-13 9H2l9-9z" fill="#ff5b1f"/></svg>SALIENT</a>
     <div class="fl" style="margin-top:18px"><a href="#operators">Operators</a><a href="#arsenal">Arsenal</a><a href="#theatres">Theatres</a><a href="#modes">Modes</a><a href="#editions">Editions</a><a href="#enlist">Beta</a></div>
-    <p>Concept project for a design portfolio. Salient, Saltline Studios, the Kessar coast, its factions, characters and prices are fictional. Every image on this page is an AI-generated render made for this concept.</p>
+    <p>Every image on this page is an AI-generated render.</p>
   </div>
   <div class="rate"><b>RP</b>Rating<br>pending</div>
 </div></footer>
@@ -599,13 +599,13 @@ const ED=[
 let plat='PC';
 const renderEd=()=>{$('#egrid').innerHTML=ED.map((e,i)=>`<article class="ed${e.hi?' hi':''}"><div class="t"><h3 class="disp">${e.n}</h3><span class="mono badge">${e.b}</span></div><div class="price">$${e.p.toFixed(2)}<small>${plat}</small></div><ul>${e.f.map((f,k)=>`<li class="${k===0&&i>0?'inh':''}">${f}</li>`).join('')}</ul><button class="btn${e.hi?' p':''}" type="button" data-ed="${e.n}">Wishlist ${e.n}</button></article>`).join('')};
 $('#plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plat=b.textContent;$$('#plat button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderEd()});
-$('#egrid').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)toast(`${b.dataset.ed} edition for ${plat} added to your wishlist. Demo only, nothing was saved.`)});
+$('#egrid').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)toast(`${b.dataset.ed} edition for ${plat} added to your wishlist.`)});
 renderEd();
 
 /* form */
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=$('#email').value.trim(),m=$('#msg');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.className='msg mono err';m.textContent='That email doesn\'t look right. Check it and try again.';$('#email').focus();return}
-  m.className='msg mono';m.textContent='You\'re on the list. In this concept nothing is sent, so no code is coming.';e.target.reset()});
+  m.className='msg mono';m.textContent='You\'re on the list.';e.target.reset()});
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});

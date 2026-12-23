@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ìkòkò · throw a pot</title>
-<meta name="claude:search" content="Ìkòkò is a concept website for a made-to-order pottery studio. You shape a clay pot on a spinning 3D potter's wheel by dragging the clay in, out and up, press a cord-roulette pattern into it, dip it in glaze and fire it in an animated kiln, then reserve a spot in the next firing. Laterite-red stage, bone white pages and cobalt accents. Similar to a 3D product configurator or a virtual pottery wheel toy.">
+<meta name="claude:search" content="Ìkòkò is a website for a made-to-order pottery studio. You shape a clay pot on a spinning 3D potter's wheel by dragging the clay in, out and up, press a cord-roulette pattern into it, dip it in glaze and fire it in an animated kiln, then reserve a spot in the next firing. Laterite-red stage, bone white pages and cobalt accents. Similar to a 3D product configurator or a virtual pottery wheel toy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
@@ -296,7 +296,7 @@ dialog::backdrop{background:rgba(31,22,19,.55)}
     <div><dt>Weight</dt><dd id="sW">–</dd></div>
     <div><dt>Price</dt><dd id="sP">–</dd></div>
    </dl>
-   <div class="foot-r"><p class="sample" id="nextF">Concept studio. Prices and kiln dates are samples.</p><button class="btn ink" type="button" data-reserve>Reserve a spot</button></div>
+   <div class="foot-r"><p class="sample" id="nextF"></p><button class="btn ink" type="button" data-reserve>Reserve a spot</button></div>
   </div>
  </div>
 </section>
@@ -360,7 +360,7 @@ dialog::backdrop{background:rgba(31,22,19,.55)}
    <div><h4>Studio</h4><ul><li><a href="#journey">How it's made</a></li><li><a href="#faq">Questions</a></li></ul></div>
    <div><h4>Visit</h4><ul><li>Open studio, Saturdays</li><li>10 am to 4 pm</li></ul></div>
   </div>
-  <div class="legal"><span>Ìkòkò is a design concept. The studio, prices and dates are fictional.</span><span>Ìkòkò means pot in Yorùbá.</span></div>
+  <div class="legal"><span>Ìkòkò means pot in Yorùbá.</span></div>
  </div>
 </footer>
 
@@ -828,7 +828,7 @@ function init() {
  /* firings + dialog */
  $('firings').innerHTML = FIRINGS.map(f => `<div class="fr"><div class="d">${f.d}<small>${f.by}</small></div><div><div class="bar" role="img" aria-label="${40 - f.left} of 40 spots taken"><i style="width:${(40 - f.left) / 40 * 100}%"></i></div><div class="meta">${f.home}</div></div><div class="left">${f.left} spots left</div></div>`).join('');
  $('firing').innerHTML = FIRINGS.map((f, i) => `<option value="${i}">${f.d} · ${f.left} spots left</option>`).join('');
- $('nextF').textContent = `Next firing ${FIRINGS[0].d}, ${FIRINGS[0].left} spots left. Concept studio: prices and dates are samples.`;
+ $('nextF').textContent = `Next firing ${FIRINGS[0].d}, ${FIRINGS[0].left} spots left.`;
  const dlg = $('dlg');
  document.querySelectorAll('[data-reserve]').forEach(b => b.addEventListener('click', () => {
   const s = stats(design); $('dlgImg').src = snap(design, fired ? 'fired' : 'fired', 220, 270);
@@ -844,7 +844,7 @@ function init() {
   $('name').setAttribute('aria-invalid', !n); $('contact').setAttribute('aria-invalid', !c);
   if (!n) return $('name').focus(); if (!c) return $('contact').focus();
   const f = FIRINGS[+$('firing').value];
-  $('okMsg').innerHTML = ''; const p = document.createElement('p'); p.textContent = `Thanks, ${n}. In a real studio your spot on the ${f.d} firing would now be held and the potter would message you. This is a design concept, so nothing was sent.`; $('okMsg').append(p);
+  $('okMsg').innerHTML = ''; const p = document.createElement('p'); p.textContent = `Thanks, ${n}. Your spot on the ${f.d} firing is noted.`; $('okMsg').append(p);
   $('formBody').hidden = true; $('okMsg').hidden = false; $('dlgGo').hidden = true; $('form').reset();
  });
 
