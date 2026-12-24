@@ -77,7 +77,7 @@ const services = ['Product design', 'Web app or dashboard', 'Mobile app', 'Websi
       e.preventDefault();
       const note = (form.elements.namedItem('note') as HTMLTextAreaElement).value.trim();
       const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
-      btn.disabled = true; btn.textContent = 'Writing…'; status.textContent = 'Writing your letter…';
+      btn.disabled = true;
       const res = await draftLetter({ service: service(), note, name });
       subject = res.subject; letter.value = res.body; sync();
       out.hidden = false; form.hidden = true;
