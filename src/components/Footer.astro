@@ -1,5 +1,6 @@
 ---
 import { me, links } from '../data/site.js';
+import Letter from './Letter.astro';
 const social = links.filter(([t]) => ['LinkedIn', 'Dribbble', 'Behance', 'X'].includes(t));
 const call = links.find(([t]) => t === 'Book a call');
 const H = 'M113.116 86H133.429V163.519C162.446 165.663 192.042 170.071 224.086 192.56V86H247.514V278.52H227.202V222.461C201.893 194.371 169.636 188.267 136.544 185.132V278.52H113.116V86Z';
@@ -25,6 +26,7 @@ const K = 'M308.413 278.515H279.369L264.735 256.226V215.25L308.413 278.515Z';
     </div>
     <p class="hand note">my actual email,<br>written by hand</p>
   </div>
+  <Letter />
 </section>
 
 <footer class="wrap foot">

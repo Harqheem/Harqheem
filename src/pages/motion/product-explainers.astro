@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import { kinds, secs, words } from '../../data/motion.js';
 const k = kinds.find((x) => x.slug === 'product-explainers');
 ---
-<Base title="Product explainers · Motion · Akeem Saka" description={`${words[k.films.length]} product explainer films by Akeem Saka: ${k.films.map((f) => f.name).join(', ')}. ${k.blurb}`}>
+<Base title="Product explainers · Motion · Akeem Saka" description={`Product explainer films by Akeem Saka: ${k.films.map((f) => f.name).join(', ')}. ${k.blurb}`}>
   <section class="wrap top">
     <a class="ulink back" href="/motion/">← Motion</a>
     <header class="head">
-      <div><p class="kicker k1">product explainers ↓</p><h1 class="title big">{words[k.films.length]} products, <em>explained.</em></h1></div>
+      <div><p class="kicker k1">product explainers ↓</p><h1 class="title big">Products, <em>explained.</em></h1></div>
       <p class="intro">{k.blurb} Press play to watch one with sound. On a computer, hover a film for a silent preview.</p>
     </header>
   </section>

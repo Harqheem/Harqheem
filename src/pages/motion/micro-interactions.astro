@@ -4,7 +4,7 @@ import { kinds, words, secs, microFile, microPoster } from '../../data/motion.js
 const k = kinds.find((x) => x.slug === 'micro-interactions');
 const total = k.films.reduce((n, m) => n + m.clips.length, 0);
 ---
-<Base title="Micro interactions · Motion · Akeem Saka" description={`${words[k.films.length]} sets of micro interactions by Akeem Saka, ${total} in all: ${k.films.map((f) => f.name).join(', ')}.`}>
+<Base title="Micro interactions · Motion · Akeem Saka" description={`Micro interactions by Akeem Saka: ${k.films.map((f) => f.name).join(', ')}.`}>
   <section class="wrap top">
     <a class="ulink back" href="/motion/">← Motion</a>
     <header class="head">
@@ -21,7 +21,7 @@ const total = k.films.reduce((n, m) => n + m.clips.length, 0);
         <div class="paper print fr" style={`transform:rotate(${i % 2 ? 1 : -1}deg)`}>
           <span class="tape" style="left:44%;top:-14px" aria-hidden="true"></span>
           <div class="scr">
-            <video src={microFile(m, 'layout')} poster={microPoster(`${m.slug}_layout`)} preload="none" playsinline muted width="1600" height="1200" aria-label={`${m.name}: all ${m.clips.length} interactions on one screen`}></video>
+            <video src={microFile(m, 'layout')} poster={microPoster(`${m.slug}_layout`)} preload="none" playsinline muted width="1600" height="1200" aria-label={`${m.name}: every interaction on one screen`}></video>
             <button class="go" type="button" aria-label={`Play the ${m.name} film with sound, ${secs(m.secs)}`}>
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
               <span>Watch the set · {secs(m.secs)}</span>
@@ -31,7 +31,7 @@ const total = k.films.reduce((n, m) => n + m.clips.length, 0);
         <div class="meta">
           <p class="hand no">{m.hand}</p>
           <h2 class="serif nm" id={`${m.slug}-h`}>{m.name}</h2>
-          <p class="mono m">{words[m.clips.length].toLowerCase()} interactions · sound on the films</p>
+          <p class="mono m">sound on the films</p>
           <p class="t">{m.about}</p>
         </div>
       </div>

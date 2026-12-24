@@ -1,0 +1,130 @@
+---
+import { me } from '../data/site.js';
+const services = ['Product design', 'Web app or dashboard', 'Mobile app', 'Website or landing page', 'Design system', 'UX audit', 'Motion design', 'Something else'];
+---
+<div class="drafter paper" data-email={me.email}>
+  <span class="tape" style="left:46%;top:-14px;transform:rotate(-3deg)" aria-hidden="true"></span>
+  <div class="d-head">
+    <h3 class="serif" id="draft-t">Not sure how to start? <em>I’ll draft it for you.</em></h3>
+    <p class="d-lede">Pick what you need, add a line about your project, and you’ll get a letter you can edit and send to me from your own email.</p>
+  </div>
+  <form class="d-form" aria-labelledby="draft-t" novalidate>
+    <fieldset>
+      <legend class="mono">1 · What do you need?</legend>
+      <div class="chips">
+        {services.map((s, i) => (
+          <label class="chip"><input type="radio" name="service" value={s} checked={i === 0} /><span>{s}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="other" hidden>
+      <label class="mono" for="d-other">Tell me in a few words</label>
+      <input id="d-other" name="other" type="text" maxlength="60" autocomplete="off" placeholder="e.g. a booking flow for a clinic" />
+    </div>
+    <div class="fields">
+      <div>
+        <label class="mono" for="d-note">2 · A line about your project <span>(optional)</span></label>
+        <textarea id="d-note" name="note" rows="3" maxlength="600" placeholder="What it is, who it’s for, and when you’d like to start"></textarea>
+      </div>
+      <div>
+        <label class="mono" for="d-name">3 · Your name <span>(optional)</span></label>
+        <input id="d-name" name="name" type="text" maxlength="60" autocomplete="name" />
+      </div>
+    </div>
+    <button class="btn" type="submit">Write my letter</button>
+    <p class="d-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="d-out" hidden>
+    <label class="mono" for="d-letter">Your letter · edit anything before you send it</label>
+    <textarea id="d-letter" rows="12"></textarea>
+    <div class="d-acts">
+      <a class="btn d-send" href={`mailto:${me.email}`}>Send it to Akeem →</a>
+      <button class="ulink d-copy" type="button">Copy the letter</button>
+      <button class="ulink d-again" type="button">Write another</button>
+    </div>
+    <p class="d-hint">Sending opens your email app with the letter ready. Nothing is sent until you press send there.</p>
+  </div>
+</div>
+
+<script>
+  import { draftLetter } from '../scripts/letter.js';
+  const root = document.querySelector<HTMLElement>('.drafter');
+  if (root) {
+    const form = root.querySelector('form')!;
+    const other = root.querySelector<HTMLElement>('.other')!;
+    const status = root.querySelector<HTMLElement>('.d-status')!;
+    const out = root.querySelector<HTMLElement>('.d-out')!;
+    const letter = root.querySelector<HTMLTextAreaElement>('#d-letter')!;
+    const send = root.querySelector<HTMLAnchorElement>('.d-send')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const email = root.dataset.email!;
+    let subject = 'Project enquiry';
+
+    const service = () => {
+      const v = (form.querySelector<HTMLInputElement>('input[name=service]:checked')?.value) || 'Product design';
+      if (v === 'Something else') return (form.elements.namedItem('other') as HTMLInputElement).value.trim() || 'Design help';
+      return v;
+    };
+    const sync = () => {
+      const body = letter.value.slice(0, 1800);
+      send.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+    form.addEventListener('change', () => {
+      const v = form.querySelector<HTMLInputElement>('input[name=service]:checked')?.value;
+      other.hidden = v !== 'Something else';
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const note = (form.elements.namedItem('note') as HTMLTextAreaElement).value.trim();
+      const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
+      btn.disabled = true; btn.textContent = 'Writing…'; status.textContent = 'Writing your letter…';
+      const res = await draftLetter({ service: service(), note, name });
+      subject = res.subject; letter.value = res.body; sync();
+      out.hidden = false; form.hidden = true;
+      status.textContent = '';
+      letter.setSelectionRange(0, 0); letter.scrollTop = 0; letter.focus({ preventScroll: true });
+      btn.disabled = false; btn.textContent = 'Write my letter';
+    });
+    letter.addEventListener('input', sync);
+    root.querySelector('.d-copy')!.addEventListener('click', async (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      try { await navigator.clipboard.writeText(letter.value); b.textContent = 'Copied'; } catch { letter.select(); b.textContent = 'Press Ctrl+C to copy'; }
+      setTimeout(() => { b.textContent = 'Copy the letter'; }, 2200);
+    });
+    root.querySelector('.d-again')!.addEventListener('click', () => {
+      out.hidden = true; form.hidden = false; btn.focus();
+    });
+  }
+</script>
+
+<style>
+  .drafter{grid-column:1/-1;margin-top:clamp(64px,7vw,104px);padding:clamp(28px,4vw,56px);border-radius:4px;transform:rotate(-.4deg)}
+  .d-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+  .d-head h3{font-size:clamp(32px,3.4vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:500}
+  .d-head em{font-style:italic}
+  .d-lede{color:var(--ink-2);font-size:17px;line-height:1.55}
+  .d-form,.d-out{margin-top:36px}
+  fieldset{border:0;padding:0;margin:0}
+  legend,.fields label,.other label,.d-out label{display:block;margin-bottom:12px;color:var(--ink)}
+  label span{color:var(--ink-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{position:relative;cursor:pointer}
+  .chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .chip span{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1.5px solid var(--line-2);border-radius:999px;font-size:15px;font-weight:500;transition:background .15s,color .15s}
+  .chip input:checked+span{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+  .chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+  .chip:hover span{border-color:var(--ink)}
+  .other{margin-top:22px;max-width:520px}
+  .fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:28px}
+  input[type=text],textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:#fff;border:1.5px solid var(--line-2);border-radius:8px;padding:12px 14px;resize:vertical}
+  input[type=text]:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  ::placeholder{color:#6F675D;opacity:1}
+  .d-form .btn{margin-top:28px;border:0;cursor:pointer;font:inherit;font-weight:600}
+  .d-form .btn[disabled]{opacity:.7;cursor:progress}
+  .d-status{margin-top:12px;color:var(--ink-2);font-size:15px;min-height:1.5em}
+  #d-letter{font-size:16px;line-height:1.6;min-height:280px}
+  .d-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px}
+  .d-acts button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+  .d-hint{margin-top:14px;color:var(--ink-2);font-size:14px}
+  @media (max-width:860px){.d-head,.fields{grid-template-columns:1fr}.drafter{transform:none}}
+</style>

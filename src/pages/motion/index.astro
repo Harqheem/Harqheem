@@ -21,8 +21,8 @@ import { kinds } from '../../data/motion.js';
         <p class="hand no">{k.hand}</p>
         <h2 class="serif nm"><a href={`/motion/${k.slug}/`}>{k.name}</a></h2>
         <p class="t">{k.blurb}</p>
-        <p class="mono cnt">{k.films.length} {k.unit || 'films'} · {k.films.map((f) => f.name).join(' · ')}</p>
-        <a class="btn" href={`/motion/${k.slug}/`}>Watch all {['zero','one','two','three','four','five','six','seven','eight','nine','ten'][k.films.length] || k.films.length} →</a>
+        <p class="mono cnt">{k.films.map((f) => f.name).join(' · ')}</p>
+        <a class="btn" href={`/motion/${k.slug}/`}>Open {k.name.toLowerCase()} →</a>
       </div>
     </section>
   ))}

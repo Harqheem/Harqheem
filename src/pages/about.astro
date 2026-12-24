@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import fs from 'node:fs';
-import { me, links, experience, toolkit, resume } from '../data/site.js';
-import { word, total } from '../data/projects.js';
+import { me, links, experience, toolkit, skills, resume } from '../data/site.js';
 const hasPortrait = fs.existsSync('public/me.webp');
 ---
 <Base title="About · Akeem Saka" description="Akeem Ayopelumi Saka (Harqheem), product designer in Lagos, Nigeria. Experience, toolkit and how to reach me.">
@@ -12,8 +11,8 @@ const hasPortrait = fs.existsSync('public/me.webp');
         <p class="kicker">hello ↓</p>
         <h1 class="title big">Hi, I’m Akeem. <em>Most people call me Harqheem.</em></h1>
         <div class="bio">
-          <p>I’m a product designer in Lagos. I’ve worked on an AI listing tool for sports card sellers, an admissions portal for a nursing college and a ride-booking app, and I’m now a Product Designer at Demlinks Technologies.</p>
-          <p>I’ve worked on more than fifty products so far; this site shows {word(total)} of them in full.</p>
+          <p>I’m a product designer in Lagos. I’ve worked on an AI listing tool for sports card sellers, the school portal for a nursing college and a ride-booking app, and I’m now a Product Designer at Demlinks Technologies.</p>
+          <p>I’ve worked on more than fifty products so far; this site shows a selection of them in full.</p>
           <p>I design whole products end to end: escrow for freelancers, solar monitoring for homes on a weak grid, course registration for a university, bike delivery for online sellers. I care most about the parts that are easy to skip, like the declined card, the offline save and the empty state.</p>
           <p>{me.availability}</p>
         </div>
@@ -34,7 +33,7 @@ const hasPortrait = fs.existsSync('public/me.webp');
         {experience.map((x, i) => (
           <li>
             <span class="hand no">{i + 1}.</span>
-            <span class="serif org">{x.slug ? <a class="link" href={`/work/${x.slug}/`}>{x.org}</a> : x.org}</span>
+            <span class="serif org">{x.org}</span>
             <span class="role">{x.role}{x.kind && <span class="hand kind">{x.kind.toLowerCase()}</span>}</span>
             <span class="mono when">{x.when}</span>
           </li>
@@ -46,7 +45,10 @@ const hasPortrait = fs.existsSync('public/me.webp');
 
   <section class="wrap sec">
     <header class="head"><div><p class="kicker">on my desk ↓</p><h2 class="title">The <em>toolkit.</em></h2></div></header>
+    <p class="hand sub">the tools</p>
     <ul class="tools">{toolkit.map((t, i) => <li class="paper" style={`transform:rotate(${[-3, 2, -1.5, 3, -2, 1.5][i % 6]}deg)`}>{t}</li>)}</ul>
+    <p class="hand sub">and what I do with them</p>
+    <ul class="tools skills">{skills.map((t, i) => <li class="paper" style={`transform:rotate(${[2, -1.5, 3, -2, 1.5, -3][i % 6]}deg)`}>{t}</li>)}</ul>
   </section>
 </Base>
 <style>
@@ -71,5 +73,8 @@ const hasPortrait = fs.existsSync('public/me.webp');
   .cv{margin-top:28px}
   .tools{list-style:none;display:flex;flex-wrap:wrap;gap:24px}
   .tools li{padding:16px 24px;font-size:18px;font-weight:500}
+  .sub{font-size:30px;margin:8px 0 20px}
+  .tools + .sub{margin-top:56px}
+  .skills li{font-size:16px;padding:12px 20px}
   @media (max-width:860px){.intro-g{grid-template-columns:1fr}.pol{max-width:280px;margin-top:0}.nb{padding:24px 20px 28px 52px}.nb::before{left:36px}.rows li{grid-template-columns:30px 1fr;gap:4px 10px}.role,.when{grid-column:2;text-align:left}}
 </style>

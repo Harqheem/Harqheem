@@ -4,10 +4,17 @@ import Shelf from '../components/Shelf.astro';
 import Card from '../components/Card.astro';
 import { projects, img, word, total } from '../data/projects.js';
 import { principles } from '../data/site.js';
+import { kinds } from '../data/motion.js';
+const moStill = (k) => { const f = k.films.find((x) => x.slug === k.picks[0]) || k.films[0]; return k.still ? k.still(f) : `/motion/${k.dir}/${f.slug}.webp`; };
 const by = (s) => projects.find((p) => p.slug === s);
 const speedy = by('speedy'), haske = by('haske'), kanti = by('kanti');
 const pinned = [['consmmefs', -3, 0], ['rideon', 2, 14], ['escrowbridge', -2, 0]];
-const notes = { speedy: '20,000+ users!', egbe: 'no more WhatsApp', ledgerly: 'works offline', ikoko: 'with a kiln' };
+const notes = {
+  speedy: '20,000+ users!', consmmefs: '5k+ students and staff', rideon: 'fare before you book', resto: 'one delivery, one go',
+  escrowbridge: 'paid on approval', haske: 'battery in hours', tirela: 'gate to signature', kanti: 'paid when it’s right',
+  quad: 'grades you can trace', egbe: 'no more WhatsApp', ledgerly: 'works offline', orgi: 'next-day, even on bad days',
+  pitchpulse: 'live on a second screen', kawo: 'tracked from WhatsApp', sobo: 'pour the page', ikoko: 'with a kiln', salient: 'thermal scope',
+};
 const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, i, true)} 1200w, ${img(p, i)} 2400w` });
 ---
 <Base>
@@ -22,15 +29,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
       <div class="lower">
         <div class="left">
           <p class="intro">I design web and mobile products where the details carry real weight: money that has to arrive, cards that have to list, applications that can’t get lost.</p>
-          <div class="acts"><a class="btn" href="#shelf">See the work ↓</a><a class="ulink" href="#contact">Get in touch</a></div>
-          <div class="now paper card" style="transform:rotate(-3deg)">
-            <span class="tape" style="left:38%;top:-14px;transform:rotate(4deg)"></span>
-            <span class="rule-red"></span>
-            <p class="hand lbl">currently</p>
-            <p>Product Designer, Demlinks Technologies</p>
-            <p class="hand lbl">before</p>
-            <p>Product Designer, Speedy Card Lister AI. 20,000+ users onboarded since launch</p>
-          </div>
+          <div class="acts"><a class="btn" href="#shelf">See the work ↓</a><a class="ulink" href="/motion/">Motion work</a><a class="ulink" href="#contact">Get in touch</a></div>
         </div>
         <div class="collage" aria-hidden="true">
           <span class="tape t1"></span>
@@ -42,14 +41,14 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
           <p class="hand n-haske">speaks in hours,<br>not percentages ↓</p>
         </div>
       </div>
-      <p class="cap fig1">Fig. 1 — Bits of four projects, pinned up. {word(total, true)} favourites are on the shelf below.</p>
+      <p class="cap fig1">Fig. 1 — Bits of a few projects, pinned up. The rest are on the shelf below.</p>
     </div>
   </section>
 
   <!-- Shelf -->
   <section class="wrap sec" id="shelf" aria-labelledby="shelf-t">
     <header class="head">
-      <div><p class="kicker">the shelf ↓</p><h2 class="title" id="shelf-t">{word(total, true)} products, <em>one shelf.</em></h2></div>
+      <div><p class="kicker">the shelf ↓</p><h2 class="title" id="shelf-t">My favourites, <em>on one shelf.</em></h2></div>
       <p class="intro">Every spine is a product, coloured by the product itself. Pull one out and it opens into the full story: the problem, the decisions and the screens.</p>
     </header>
     <Shelf />
@@ -58,8 +57,8 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   <!-- Pinned up -->
   <section class="wrap sec" aria-labelledby="pin-t">
     <header class="head">
-      <div><p class="kicker">pinned up ↓</p><h2 class="title" id="pin-t">Four projects, <em>up close.</em></h2></div>
-      <p class="hand n-twelve" aria-hidden="true">(the other {word(total - 4)} are in<br>the notebook further down)</p>
+      <div><p class="kicker">pinned up ↓</p><h2 class="title" id="pin-t">A few projects, <em>up close.</em></h2></div>
+      <p class="hand n-twelve" aria-hidden="true">(the rest are in<br>the notebook further down)</p>
     </header>
     <div class="board">
       <span class="tape b-t1"></span><span class="tape b-t2"></span>
@@ -92,7 +91,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   <!-- Notebook -->
   <section class="wrap sec" aria-labelledby="nb-t">
     <header class="head nb-head">
-      <div><p class="kicker">the notebook ↓</p><h2 class="title" id="nb-t">{word(total, true)} picks, <em>written down.</em></h2></div>
+      <div><p class="kicker">the notebook ↓</p><h2 class="title" id="nb-t">The picks, <em>written down.</em></h2></div>
       <div class="nb-intro">
         <p class="intro">Every project listed the same way: what it does and where it lives. Pick a line to open it.</p>
         <a class="paper print nb-kanti" href="/work/kanti/" tabindex="-1" aria-hidden="true" style="transform:rotate(6deg)"><span class="tape" style="left:30%;top:-14px;width:80px"></span><img src={img(kanti, kanti.cover, true)} alt="" width="1200" height="900" loading="lazy"></a>
@@ -100,7 +99,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
     </header>
     <div class="nb paper">
       <span class="holes" aria-hidden="true">{Array.from({ length: 7 }).map(() => <i></i>)}</span>
-      <div class="nb-top"><p class="hand nb-title">A few things I’ve designed</p><p class="cap">Lagos · {total} of 50+</p></div>
+      <div class="nb-top"><p class="hand nb-title">A few things I’ve designed</p><p class="cap">picked from 50+ projects</p></div>
       <ol class="rows">
         {projects.map((p, i) => (
           <li>
@@ -110,17 +109,41 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
               <span class="what">{p.title}</span>
               <span class="mono fs">{p.tags.slice(0, 3).join(' · ')}</span>
             </a>
-            {notes[p.slug] && <span class="mnote" aria-hidden="true"><svg viewBox="0 0 40 20"><path pathLength="1" class="pen" stroke-width="2.5" d="M38 10c-10-2-22-1-34 0m0 0 8-7m-8 7 8 7"/></svg><span class="hand">{notes[p.slug]}</span></span>}
+            {notes[p.slug] && <span class="mnote"><svg viewBox="0 0 40 20" aria-hidden="true"><path pathLength="1" class="pen" stroke-width="2.5" d="M38 10c-10-2-22-1-34 0m0 0 8-7m-8 7 8 7"/></svg><span class="hand">{notes[p.slug]}</span></span>}
           </li>
         ))}
       </ol>
     </div>
   </section>
 
+  <!-- Motion -->
+  <section class="wrap sec" aria-labelledby="mo-t">
+    <header class="head">
+      <div><p class="kicker">in motion ↓</p><h2 class="title" id="mo-t">Things that <em>move.</em></h2></div>
+      <p class="intro">I animate too: logos, product explainer films and micro interactions. Each kind has its own page, with sound.</p>
+    </header>
+    <ul class="mo">
+      {kinds.map((k, i) => (
+        <li>
+          <a class="mo-a" href={`/motion/${k.slug}/`}>
+            <span class="paper print mo-p" style={`transform:rotate(${[-2.5, 1.8, -1.5][i % 3]}deg)`}>
+              <span class="tape" style="left:38%;top:-14px;width:80px"></span>
+              <img src={moStill(k)} alt="" width="1280" height="720" loading="lazy">
+              <span class="mo-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+            </span>
+            <span class="hand mo-h">{k.hand}</span>
+            <span class="serif mo-n">{k.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mo-all"><a class="btn" href="/motion/">See all the motion work →</a></p>
+  </section>
+
   <!-- Habits -->
   <section class="wrap sec" aria-labelledby="hb-t">
     <header class="head">
-      <div><p class="kicker">stuck above my desk ↓</p><h2 class="title" id="hb-t">How I work, <em>in four habits.</em></h2></div>
+      <div><p class="kicker">stuck above my desk ↓</p><h2 class="title" id="hb-t">Habits I <em>work by.</em></h2></div>
     </header>
     <ol class="habits">
       {principles.map(([t, d], i) => (
@@ -153,10 +176,6 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   .intro{max-width:540px}
   .hero .intro{font-size:max(18px,1.76cqw);line-height:1.5}
   .acts{display:flex;align-items:center;gap:24px;margin-top:32px;flex-wrap:wrap}
-  .now{width:min(380px,30.4cqw);margin-top:9cqw;margin-left:1cqw}
-  .now p{font-size:15px;line-height:1.45}
-  .now .lbl{font-weight:700;font-size:34px;line-height:1.1;margin:6px 0 4px}
-  .now .lbl:first-of-type{margin-top:0;margin-bottom:14px}
   .collage{position:absolute;inset:0}
   .collage > *{position:absolute}
   .t1{left:64.8cqw;top:2.2cqw;transform:rotate(-3deg)}
@@ -181,7 +200,6 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
     .pot{animation:land .7s cubic-bezier(.2,.7,.2,1) .5s both}
     .sticker{animation:pop .6s cubic-bezier(.2,.7,.2,1) .95s both}
     .n-haske{animation:write .9s cubic-bezier(.4,0,.2,1) 1.25s both}
-    .now .tape{animation:land .45s cubic-bezier(.2,.7,.2,1) .8s both}
   }
   /* Hero collage leans with the pointer (desktop only; values set by the motion script) */
   @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
@@ -242,9 +260,22 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   .nm{font-size:26px;letter-spacing:-.02em;line-height:1.15}
   .what{font-size:16px;line-height:1.4}
   .fs{font-size:12px;color:var(--ink-2);line-height:1.35}
-  .mnote{position:absolute;left:calc(100% + 72px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;width:200px}
+  .mnote{position:absolute;left:calc(100% + 64px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;width:250px}
   .mnote svg{width:40px;height:20px;overflow:visible;flex:none}
   .mnote .hand{font-size:28px;color:var(--pen)}
+
+  /* Motion */
+  .mo{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,56px)}
+  .mo-a{display:block;text-decoration:none;color:inherit}
+  .mo-p{display:block;position:relative;padding:12px 12px 14px}
+  .mo-p img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto}
+  .mo-play{position:absolute;left:28px;bottom:30px;width:56px;height:56px;border-radius:50%;background:#0E0E0E;color:#fff;display:grid;place-items:center;transition:scale .3s}
+  .mo-a:hover .mo-play{scale:1.12}
+  .mo-h{display:block;font-size:26px;color:var(--pen);margin-top:24px}
+  .mo-n{display:block;font-size:clamp(28px,2.6vw,36px);letter-spacing:-.025em;margin-top:4px}
+  .mo-a:hover .mo-n{color:var(--pen)}
+  .mo-all{margin-top:56px}
+  @media (max-width:860px){.mo{grid-template-columns:1fr;gap:56px}}
 
   /* Habits */
   .habits{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
@@ -253,7 +284,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   .ht{font-weight:700;font-size:40px;line-height:.95;color:#1B1815;margin-top:30px}
   .hd{font-size:15px;line-height:1.55;margin-top:14px}
 
-  @media (max-width:1180px){.mnote{display:none}.nb{max-width:none}}
+  @media (max-width:1180px){.mnote{position:static;transform:none;width:auto;padding:0 0 14px 64px;margin-top:-6px}.mnote svg{display:none}.mnote .hand{font-size:24px}.nb{max-width:none}}
   @media (max-width:1000px){.habits{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}}
   @media (max-width:860px){
     .tcard,.n-card,.n-job,.n-haske,.p-haske,.t2{display:none}
@@ -261,7 +292,6 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
     .hl{font-size:clamp(52px,14.6vw,110px);margin-top:10px}
     .lower{min-height:0;margin-top:36px}
     .left{width:auto}
-    .now{width:min(380px,92%);margin-top:56px}
     .collage{position:relative;inset:auto;height:86vw;margin-top:64px}
     .p-speedy{left:2%;top:10%;width:92%;transform:rotate(2deg)}
     .t1{left:40%;top:7%}
@@ -286,6 +316,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
     .holes{left:12px}
     .holes i{width:14px;height:14px}
     .rows a{grid-template-columns:34px 1fr;gap:4px 10px;padding:14px 0}
+    .mnote{padding-left:44px}
     .rows .what,.rows .fs{grid-column:2}
     .habits{grid-template-columns:1fr;gap:56px}
   }
