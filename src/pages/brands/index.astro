@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brands, bimg } from '../../data/brands.js';
+const tilt = [-1.4, 1.2, -1, 1.6, -1.2, 1, -1.6, 1.4, -0.8, 1.2];
+---
+<Base title="Brand identities · Akeem Saka" description="Brand identities by Akeem Saka: name, logo, colour, type, applications and logo animation for sleeper trains, a bookshop, hot sauce, Nigerian chocolate, a Lagos drum festival and more.">
+  <section class="wrap top">
+    <header class="head">
+      <div><p class="kicker k1">brand identities ↓</p><h1 class="title big">Brands, <em>start to finish.</em></h1></div>
+      <p class="intro">Each one starts from what the business does and grows into a name, a logo, colour and type, then out into the world: signs, packaging, uniforms and a logo animation.</p>
+    </header>
+  </section>
+  <section class="wrap">
+    <ol class="grid">
+      {brands.map((b, i) => (
+        <li class="it">
+          <a class="cardlink" href={`/brands/${b.slug}/`}>
+            <div class="paper print fr" style={`transform:rotate(${tilt[i]}deg)`}>
+              <img src={bimg(b, 1, true)} srcset={`${bimg(b, 1, true)} 960w, ${bimg(b, 1)} 1920w`} sizes="(max-width:860px) 92vw, 46vw" width="960" height="540" alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <p class="hand cap-h" aria-hidden="true">{b.hand}</p>
+            </div>
+            <div class="meta">
+              <p class="mono m">{b.n} · {b.sector}</p>
+              <h2 class="serif nm">{b.name}</h2>
+              <p class="t">{b.lead}</p>
+              <span class="ulink go">See the identity →</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+<style>
+  .top{padding-top:clamp(48px,6vw,96px)}
+  .k1{display:block;width:max-content}
+  .big{font-size:clamp(56px,8vw,120px)}
+  .grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,6vw,96px);row-gap:clamp(80px,9vw,140px);padding-bottom:var(--sec)}
+  .it:nth-child(even){margin-top:96px}
+  .cardlink{display:block;text-decoration:none;color:inherit}
+  .fr{padding:14px 14px 18px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .cardlink:hover .fr{transform:rotate(0) translateY(-4px)!important}
+  .fr img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#E9E4DC}
+  .cap-h{font-size:28px;margin-top:14px;padding:0 4px;color:#1B1815}
+  .meta{margin-top:28px}
+  .m{color:var(--ink-2);font-size:12px}
+  .nm{font-size:clamp(32px,3vw,44px);margin-top:10px;letter-spacing:-.025em}
+  .t{font-size:17px;line-height:1.55;color:var(--ink-2);margin-top:10px;max-width:46ch}
+  .go{display:inline-block;margin-top:16px;font-size:15px}
+  .cardlink:hover .go{color:var(--pen)}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}.it:nth-child(even){margin-top:0}}
+</style>

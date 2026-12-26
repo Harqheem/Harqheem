@@ -5,6 +5,8 @@ import Card from '../components/Card.astro';
 import { projects, img, word, total } from '../data/projects.js';
 import { principles } from '../data/site.js';
 import { kinds } from '../data/motion.js';
+import { brands, bimg } from '../data/brands.js';
+const brandPicks = ['nightjar', 'adun', 'saltline'].map((x) => brands.find((b) => b.slug === x));
 const moStill = (k) => { const f = k.films.find((x) => x.slug === k.picks[0]) || k.films[0]; return k.still ? k.still(f) : `/motion/${k.dir}/${f.slug}.webp`; };
 const by = (s) => projects.find((p) => p.slug === s);
 const speedy = by('speedy'), haske = by('haske'), kanti = by('kanti');
@@ -29,7 +31,7 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
       <div class="lower">
         <div class="left">
           <p class="intro">I design web and mobile products where the details carry real weight: money that has to arrive, cards that have to list, applications that can’t get lost.</p>
-          <div class="acts"><a class="btn" href="#shelf">See the work ↓</a><a class="ulink" href="/motion/">Motion work</a><a class="ulink" href="#contact">Get in touch</a></div>
+          <div class="acts"><a class="btn" href="#shelf">See the work ↓</a><a class="ulink" href="/brands/">Brand work</a><a class="ulink" href="/motion/">Motion work</a><a class="ulink" href="#contact">Get in touch</a></div>
         </div>
         <div class="collage" aria-hidden="true">
           <span class="tape t1"></span>
@@ -114,6 +116,29 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
         ))}
       </ol>
     </div>
+  </section>
+
+  <!-- Brands -->
+  <section class="wrap sec" aria-labelledby="br-t">
+    <header class="head">
+      <div><p class="kicker">brand identities ↓</p><h2 class="title" id="br-t">Brands, <em>start to finish.</em></h2></div>
+      <p class="intro">Names, logos, colour and type, taken all the way out onto trains, wrappers and swim caps, each with its own logo animation.</p>
+    </header>
+    <ul class="mo">
+      {brandPicks.map((b, i) => (
+        <li>
+          <a class="mo-a" href={`/brands/${b.slug}/`}>
+            <span class="paper print mo-p" style={`transform:rotate(${[1.8, -2, 1.4][i % 3]}deg)`}>
+              <span class="tape" style="left:38%;top:-14px;width:80px"></span>
+              <img src={bimg(b, 1, true)} alt="" width="960" height="540" loading="lazy">
+            </span>
+            <span class="hand mo-h">{b.hand}</span>
+            <span class="serif mo-n">{b.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mo-all"><a class="btn" href="/brands/">See all the brand work →</a></p>
   </section>
 
   <!-- Motion -->
