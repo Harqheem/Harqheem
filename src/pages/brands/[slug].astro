@@ -42,10 +42,10 @@ const pages = Array.from({ length: b.count - 1 }, (_, k) => k + 2);
     <div class="film">
       <div class="paper print fr">
         <div class="scr">
-          <video src={`/brands/${b.slug}/film.mp4`} poster={`/brands/${b.slug}/poster.webp`} preload="none" playsinline muted width="1920" height="1080" aria-label={`${b.name} logo animation`}></video>
-          <button class="go" type="button" aria-label={`Play the ${b.name} logo animation`}>
+          <video src={`/brands/${b.slug}/film.mp4?v=2`} poster={`/brands/${b.slug}/poster.webp`} preload="none" playsinline muted width="1920" height="1080" aria-label={`${b.name} logo animation`}></video>
+          <button class="go" type="button" aria-label={`Play the ${b.name} logo animation with sound`}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-            <span>Logo animation</span>
+            <span>Play with sound</span>
           </button>
         </div>
       </div>
