@@ -27,7 +27,7 @@ export const experience = [
   { org: 'Elva Learn Academy', role: 'Product Design Intern', when: 'Mar 2023 – Aug 2023', kind: '' },
 ];
 
-export const toolkit = ['Figma', 'FigJam', 'Framer', 'Rive', 'Adobe Illustrator', 'Photoshop', 'After Effects'];
+export const toolkit = ['Figma', 'FigJam', 'Framer', 'Webflow', 'Rive', 'ProtoPie', 'Photoshop', 'Illustrator', 'InDesign', 'Balsamiq', 'Miro', 'Jitter', 'Sketch', 'InVision', 'Canva', 'Premiere Pro'];
 export const skills = ['User research', 'Usability testing', 'Wireframing', 'User flows', 'Information architecture', 'Prototyping', 'Design systems', 'Responsive design', 'Motion design', 'Visual design'];
 
 export const principles = [
