@@ -109,33 +109,43 @@ export const projects = [
     context: 'Mobile app design',
     role: 'Product Designer', year: '2024',
     title: 'Booking a bike ride now, or every weekday at 7',
-    summary: 'A ride app for single trips, scheduled commutes and package delivery. The fare shows before you book, and a weekly commute is set up once.',
+    summary: 'A bike ride app for single trips, weekday commutes and parcels across town. Each screen asks one thing, the fare shows before you book, and a weekly commute is set up once.',
     tags: ['Mobility', 'Mobile app'],
     platforms: 'iOS and Android',
-    scope: 'Onboarding and verification, home, single and scheduled ride booking, search, settings',
-    theme: { bg: '#5D61D6', ink: '#FFFFFF', accent: '#FFD166', soft: '#ECECFB', deep: '#1D1C46' },
+    scope: 'Sign up, home, place search, fare and pick-up, the ride from matching to arrival, scheduled rides, parcels, rides list, account, error and offline states, clickable prototype',
+    theme: { bg: '#5D62EF', ink: '#FFFFFF', accent: '#FFB02E', soft: '#ECECFE', deep: '#0B0B26' },
     font: { family: 'Urbanist', weight: 800, track: '-0.03em' },
-    cover: 1, count: 3,
-    alts: ['Home and fare confirmation screens', 'Register, verify, choose the trip, confirm the fare', 'Scheduling a commute, and place search'],
+    cover: 1, count: 6,
+    alts: [
+      'Three phones: the fare, Home and the weekday picker',
+      'Booking a ride: Where to, pick the place, see the fare, confirm pick-up',
+      'The ride: finding a rider, rider on the way, on the trip, arrived and paid',
+      'Commutes and parcels: pick the days, book the week, see what is booked, send a package',
+      'Sign up: e-mail, code, name, then the first Home',
+      'When things go wrong: place not found, no rider yet, offline, cancel a ride',
+    ],
     problem: [
       'For a lot of people the daily ride is the same trip: home to work or school and back. Booking it fresh every morning is a chore, and not knowing the price until the end of the trip is worse.',
-      'RideON had to make a one-off ride quick, make a repeat ride something you set up once, and show the price before anyone commits.',
+      'RideON had to make a one-off ride quick, make a repeat ride something you set up once, and show the price before anyone commits, on a screen calm enough to use at the side of a busy road.',
     ],
     audience: [
       ['Commuters', 'The same route on most weekdays, at roughly the same time.'],
       ['Occasional riders and senders', 'A one-off trip, or a package across town.'],
     ],
-    research: 'I mapped the three jobs the app had to do (ride now, ride on a schedule, send a package) and kept them as three equal choices on Home, with upcoming rides right below.',
+    research: 'I mapped the three jobs the app had to do (ride now, ride on a schedule, send a package) and kept them as three equal choices on Home. For the redesign I rebuilt every screen around a single question, with the map on top and one decision at a time.',
     decisions: [
-      { t: 'Three jobs, one tap each', p: 'Home offers single ride, scheduled ride and send package side by side, with search and the next upcoming rides underneath, so the most common trip is never more than two taps away.', img: 1 },
-      { t: 'The fare before the button', p: 'The confirmation sheet states the route in words and the total price, with Cancel next to Book Ride. Nobody should agree to a ride without knowing what it costs.', img: 2 },
-      { t: 'Set up the commute once', p: 'A scheduled ride takes the days (each removable on its own), a pick-up point, a destination and a time window. Search suggests places as you type.', img: 3 },
+      { t: 'One question per screen', p: 'Where to, which place, what it costs, where to meet. Each screen asks one thing and has one full-width violet button, so a rider never has to work out what comes next. Home keeps single ride, scheduled ride and send package side by side, with the next booked ride underneath.', img: 1 },
+      { t: 'The fare before the button', p: 'The route sits on a real map of Osogbo, and the sheet below states the whole fare (\u20a6800), the drop-off time and how you pay, right above Book ride. Nobody should agree to a ride without knowing what it costs.', img: 2 },
+      { t: 'The map on top, one sheet below', p: 'From finding a rider to arriving, the map stays on top and a single sheet changes underneath: the rider\u2019s name and plate, message and call, share this trip and emergency help, then the fare to pay and a rating.', img: 3 },
+      { t: 'Set up the commute once', p: 'Pick the days and a time window, check the week, and book it in one go. Each day can be skipped for free, and the Rides tab lists what is coming. Parcels use the same pattern, with who gets it.', img: 4 },
+      { t: 'Three questions to sign up', p: 'E-mail (or Google or Apple), the code, your name. The name is there because the rider asks for you by it.', img: 5 },
+      { t: 'Every dead end has a way out', p: 'A place that can\u2019t be found offers the map instead, no rider nearby keeps the fare held while you wait, offline says your booked rides still go ahead, and cancelling asks once, with Keep ride as the main action.', img: 6 },
     ],
-    states: ['Verification code with a resend timer', 'Upcoming rides on Home', 'Search suggestions while typing', 'Sign out set apart in red in settings'],
+    states: ['Verification code with a resend timer', 'Place not found, with choose on the map', 'No rider close yet, fare held', 'Offline, booked rides still go ahead', 'Cancel a ride, keep ride first'],
     system: {
-      palette: [['#5D61D6', 'Purple action'], ['#17173A', 'Ink'], ['#F7F7FA', 'Field'], ['#E05252', 'Remove / sign out']],
-      type: 'Urbanist throughout, generous field sizes for one-handed use.',
-      note: 'One purple for actions; everything else stays neutral so the action is obvious.',
+      palette: [['#5D62EF', 'Violet action'], ['#0B0B26', 'Night ink'], ['#F2F2F7', 'Field'], ['#ECECFE', 'Lavender'], ['#FFB02E', 'Fare amber']],
+      type: 'Urbanist throughout; the naira sign is set in Montserrat because Urbanist has none.',
+      note: 'Violet only for the main button, a selection and the drop-off; grey filled fields, hairline rows, no cards. Maps use OpenStreetMap data (\u00a9 OpenStreetMap contributors).',
     },
     tests: [
       ['Commuters understand that a schedule repeats', 'Ask 5 riders to set up next week\u2019s rides and describe what will happen'],
@@ -591,7 +601,7 @@ export const hands = {
   ledgerly: 'works without signal', orgi: 'next-day, even on bad days', pitchpulse: 'matchday, live',
   kawo: 'quiet until it matters', resto: 'a whole delivery, one click', sobo: 'pour yourself a zobo', ikoko: 'throw a pot, then fire it', salient: 'hold the harbour',
 };
-export const img = (p, i, small = false) => `/work/${p.slug}/${String(i).padStart(2, '0')}${small ? '-s' : ''}.webp?v=3`;
+export const img = (p, i, small = false) => `/work/${p.slug}/${String(i).padStart(2, '0')}${small ? '-s' : ''}.webp?v=4`;
 export const fontsHref = () => {
   const fams = {};
   for (const p of projects) {
