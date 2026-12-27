@@ -1,0 +1,130 @@
+---
+// Private viewing page: every film, its link, and who opened and played it. Unlocks with the admin key.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Private films · Harqheem" description="Private." hidden>
+  <section class="wrap top adm">
+    <p class="kicker">private ↓</p>
+    <h1 class="title">Private <em>films.</em></h1>
+
+    <form class="key" novalidate>
+      <label for="key">Your key</label>
+      <div class="row">
+        <input id="key" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Open</button>
+      </div>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="inside" hidden>
+      <form class="add" novalidate>
+        <h2 class="serif h2">Add a film</h2>
+        <label for="nm">Startup name <span>(shown to the founder only after the code)</span></label>
+        <input id="nm" required maxlength="80">
+        <label for="file">The video (MP4)</label>
+        <input id="file" type="file" accept="video/mp4">
+        <label for="url">…or a link to it <span>(https)</span></label>
+        <input id="url" inputmode="url" placeholder="https://">
+        <button class="btn" type="submit">Make the page</button>
+        <p class="amsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <h2 class="serif h2">All films <button class="ulink re" type="button">Refresh</button></h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th scope="col">Startup</th><th scope="col">Link to send</th><th scope="col">First opened</th><th scope="col">Plays</th><th scope="col">Last played</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="cap">Times are your local time. “First opened” is the first time the right code was entered. Plays count presses of play, once per visit.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  const $ = (s) => document.querySelector(s);
+  let key = sessionStorage.getItem('for-key') || '';
+  const api = async (action, extra = {}) => {
+    const r = await fetch('/api/for/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key, action, ...extra }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.error || `error ${r.status}`), { status: r.status });
+    return d;
+  };
+  const when = (iso) => iso ? new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+  async function load() {
+    const { items } = await api('list');
+    const tb = $('tbody'); tb.replaceChildren();
+    if (!items.length) { const tr = el('tr'); const td = el('td', 'No films yet.'); td.colSpan = 6; tr.append(td); tb.append(tr); }
+    for (const it of items) {
+      const tr = el('tr');
+      const opens = it.events.filter((e) => e.kind === 'open'), plays = it.events.filter((e) => e.kind === 'play');
+      const n = el('td'); n.append(el('strong', it.name)); if (!it.hasFilm) n.append(el('span', ' (no video yet)', 'warn'));
+      const l = el('td'); const code = el('code', it.link); const cp = el('button', 'Copy', 'ulink'); cp.type = 'button';
+      cp.addEventListener('click', async () => { await navigator.clipboard.writeText(it.link); cp.textContent = 'Copied'; setTimeout(() => (cp.textContent = 'Copy'), 1500); });
+      l.append(code, ' ', cp);
+      const f = el('td', opens[0] ? `${when(opens[0].at)} (${opens[0].country.toUpperCase()})` : 'Not yet');
+      const p = el('td', String(plays.length));
+      const lp = el('td', plays.length ? when(plays[plays.length - 1].at) : '—');
+      const a = el('td'); const d = el('button', 'Delete', 'ulink'); d.type = 'button';
+      d.addEventListener('click', async () => {
+        if (d.dataset.sure !== '1') { d.dataset.sure = '1'; d.textContent = 'Sure? Delete for good'; setTimeout(() => { d.dataset.sure = ''; d.textContent = 'Delete'; }, 4000); return; }
+        d.disabled = true; await api('delete', { id: it.id }); load();
+      });
+      a.append(d);
+      tr.append(n, l, f, p, lp, a); tb.append(tr);
+    }
+  }
+
+  async function enter() {
+    try { await load(); sessionStorage.setItem('for-key', key); $('.key').hidden = true; $('.inside').hidden = false; }
+    catch (e) { $('.msg').textContent = e.status === 401 ? 'That key doesn’t match.' : `Couldn’t load: ${e.message}`; key = ''; }
+  }
+  $('.key').addEventListener('submit', (e) => { e.preventDefault(); key = $('#key').value.trim(); if (key) enter(); });
+  $('.re').addEventListener('click', () => load());
+  if (key) enter();
+
+  $('.add').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = $('.amsg'), name = $('#nm').value.trim(), file = $('#file').files[0], url = $('#url').value.trim();
+    if (!name) { m.textContent = 'Add the startup name.'; return; }
+    if (!file && !url) { m.textContent = 'Choose the video, or paste a link to it.'; return; }
+    const b = e.submitter || $('.add .btn'); b.disabled = true;
+    try {
+      m.textContent = url && !file ? 'Copying the video…' : 'Making the page…';
+      const d = await api('create', file ? { name } : { name, url });
+      if (file) {
+        m.textContent = 'Uploading the video…';
+        const r = await fetch(d.upload, { method: 'PUT', body: file, headers: { 'Content-Type': 'video/mp4' } });
+        if (!r.ok) throw new Error(`upload failed (${r.status})`);
+      }
+      m.textContent = `Done. Link for ${d.item.name}: ${d.item.link}`;
+      $('.add').reset(); await load();
+    } catch (err) { m.textContent = `Didn’t work: ${err.message}`; }
+    b.disabled = false;
+  });
+</script>
+<style>
+  .top{padding-top:clamp(48px,6vw,96px);padding-bottom:var(--sec)}
+  .key,.add{margin-top:40px;max-width:620px}
+  label{display:block;margin:18px 0 8px;font-size:15px}
+  label span{color:var(--ink-2)}
+  input{width:100%;height:48px;padding:0 16px;border:1px solid var(--line-2);border-radius:10px;background:transparent;color:var(--ink);font:400 16px var(--text)}
+  input[type=file]{padding:10px 12px;height:auto}
+  .row{display:flex;gap:12px}
+  .row input{flex:1}
+  .btn{border:0;cursor:pointer;margin-top:20px}
+  .row .btn{margin-top:0}
+  .btn:disabled{opacity:.6}
+  .msg,.amsg{min-height:1.6em;margin-top:12px;font-size:15px;overflow-wrap:anywhere}
+  .h2{font-size:32px;margin-top:64px;display:flex;gap:20px;align-items:baseline}
+  .add .h2{margin-top:0}
+  .re{font:inherit;font-size:15px;background:none;border:0;color:var(--ink);cursor:pointer}
+  .tbl-wrap{overflow-x:auto;margin-top:20px}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:15px}
+  .adm :global(th),.adm :global(td){text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600}
+  .adm :global(code){font:400 13px var(--mono);overflow-wrap:anywhere}
+  .adm :global(td button){background:none;border:0;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.adm :global(.warn){color:var(--pen)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cap{margin-top:16px}
+</style>

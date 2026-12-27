@@ -1,0 +1,121 @@
+---
+// One page serves every private film: /for/<id>/ is rewritten here (vercel.json).
+// Nothing about the film is in this file; it arrives from /api/for/unlock once the code checks out.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="A private film · Harqheem" description="A private film. Open it with the code from your message." hidden>
+  <section class="wrap top pv" data-state="locked">
+    <div class="locked">
+      <p class="kicker">a private film ↓</p>
+      <h1 class="title big">A film made <em>for you.</em></h1>
+      <p class="intro">Open it with the code from your message.</p>
+      <form class="code" novalidate>
+        <label for="code">Code</label>
+        <div class="row">
+          <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" inputmode="text" required>
+          <button class="btn" type="submit">Open the film</button>
+        </div>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="cap count">Plays of this film are counted, so I know it reached you.</p>
+    </div>
+
+    <div class="open" hidden>
+      <p class="kicker">a concept film ↓</p>
+      <h1 class="title big"><span class="nm"></span>, <em>a concept film.</em></h1>
+      <div class="paper print fr">
+        <span class="tape" style="left:44%;top:-14px" aria-hidden="true"></span>
+        <div class="scr"><video controls playsinline preload="metadata" width="1280" height="720"></video></div>
+      </div>
+      <p class="credit mono">Unofficial concept by Harqheem.</p>
+      <p class="cap count">Plays of this film are counted, so I know it reached you.</p>
+      <div class="acts">
+        <a class="btn ask" href="mailto:harqheem.s@gmail.com">Ask for the storyboard</a>
+      </div>
+      <div class="more">
+        <p class="kicker">more of my work ↓</p>
+        <ul>
+          <li><a class="ulink" href="/work/">Product case studies</a></li>
+          <li><a class="ulink" href="/motion/">Motion: explainers, adverts, logo films</a></li>
+          <li><a class="ulink" href="/brands/">Brand identities</a></li>
+          <li><a class="ulink" href="/about/">About me</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const root = document.querySelector('.pv');
+  const id = (location.pathname.match(/^\/for\/([a-z0-9]{6})\/?$/) || [])[1];
+  const form = root.querySelector('form'), input = root.querySelector('#code'), msg = root.querySelector('.msg');
+  const btn = form.querySelector('button');
+  const video = root.querySelector('video');
+  let code = '';
+
+  async function open(c) {
+    if (!id) { msg.textContent = 'This link looks incomplete. Check the link in your message.'; return; }
+    btn.disabled = true; msg.textContent = 'Opening…';
+    try {
+      const r = await fetch('/api/for/unlock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, code: c }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        msg.textContent = r.status === 429 ? 'Too many tries. Wait a few minutes, then try again.' : 'That code doesn’t match. Check the message and try again.';
+        btn.disabled = false; input.focus(); return;
+      }
+      code = c;
+      root.querySelector('.nm').textContent = d.name;
+      document.title = `${d.name} · a concept film by Harqheem`;
+      const ask = root.querySelector('.ask');
+      ask.href = `mailto:harqheem.s@gmail.com?subject=${encodeURIComponent(`Storyboard for the ${d.name} concept`)}&body=${encodeURIComponent(`Hi Akeem,\n\nI watched the ${d.name} concept. Could you send me the storyboard?\n\n`)}`;
+      video.src = d.film;
+      root.querySelector('.locked').hidden = true;
+      root.querySelector('.open').hidden = false;
+      root.dataset.state = 'open';
+      root.querySelector('.open h1').setAttribute('tabindex', '-1');
+      root.querySelector('.open h1').focus();
+    } catch {
+      msg.textContent = 'Something went wrong. Check your connection and try again.';
+      btn.disabled = false;
+    }
+  }
+
+  let counted = false;
+  video.addEventListener('play', () => {
+    if (counted || !code) return;
+    counted = true;
+    fetch('/api/for/play', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, code }), keepalive: true }).catch(() => {});
+  });
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); const c = input.value.trim(); if (c) open(c); else { msg.textContent = 'Type the code from your message.'; input.focus(); } });
+
+  // A code in the link opens the film straight away; it is then taken out of the address bar.
+  const fromLink = new URLSearchParams(location.search).get('code');
+  if (fromLink) {
+    history.replaceState(null, '', location.pathname);
+    input.value = fromLink;
+    open(fromLink);
+  }
+</script>
+<style>
+  .top{padding-top:clamp(48px,6vw,96px);padding-bottom:var(--sec)}
+  .big{font-size:clamp(48px,7vw,104px)}
+  .locked .intro{margin-top:24px;max-width:36ch}
+  .code{margin-top:40px;max-width:560px}
+  .code label{display:block;margin-bottom:10px;font-size:15px}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row input{flex:1 1 220px;min-width:0;height:50px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--ink);font:500 18px var(--mono);letter-spacing:.12em;text-transform:lowercase}
+  .row input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .row .btn{border:0;cursor:pointer}
+  .row .btn:disabled{opacity:.6;cursor:progress}
+  .msg{min-height:1.6em;margin-top:12px;font-size:15px;color:var(--ink)}
+  .count{margin-top:28px}
+  .open h1{outline:none}
+  .fr{margin-top:48px;padding:14px 14px 18px;transform:rotate(-.6deg);max-width:1100px}
+  .scr{position:relative;aspect-ratio:16/9;background:#1B1815;overflow:hidden}
+  .scr video{display:block;width:100%;height:100%;object-fit:contain;background:#1B1815}
+  .credit{margin-top:28px;font-size:13px;color:var(--ink)}
+  .open .count{margin-top:8px}
+  .acts{margin-top:32px}
+  .more{margin-top:clamp(64px,8vw,112px)}
+  .more ul{list-style:none;margin-top:20px;display:grid;gap:14px;font-size:18px}
+</style>

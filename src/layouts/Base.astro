@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
-const { title = 'Akeem Saka · Product designer in Lagos', description = 'Akeem Ayopelumi Saka (Harqheem) is a product designer in Lagos, Nigeria. Case studies in fintech, mobility, education, health and climate.', image = '/og.jpg' } = Astro.props;
+const { title = 'Akeem Saka · Product designer in Lagos', description = 'Akeem Ayopelumi Saka (Harqheem) is a product designer in Lagos, Nigeria. Case studies in fintech, mobility, education, health and climate.', image = '/og.jpg', hidden = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -13,7 +13,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={canonical}>
+{hidden ? <meta name="robots" content="noindex,nofollow,noarchive"> : <link rel="canonical" href={canonical}>}
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:image" content={new URL(image, Astro.site)}>
@@ -21,8 +21,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF9F6">
 <script is:inline>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name="theme-color"]').setAttribute('content','#373435');}}catch(e){}</script>
-<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3NB2YHYVVS"></script>
-<script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3NB2YHYVVS');</script>
+{!hidden && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3NB2YHYVVS"></script>}
+{!hidden && <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3NB2YHYVVS');</script>}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
