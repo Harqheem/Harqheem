@@ -2,16 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import { kinds } from '../../data/motion.js';
 ---
-<Base title="Motion · Akeem Saka" description="Motion work by Akeem Saka, grouped by kind. Logo animations, product explainers and micro interactions.">
+<Base title="Motion · Akeem Saka" description="Motion work by Akeem Saka, grouped by kind. Logo animations, product explainers, adverts and micro interactions.">
   <section class="wrap top">
     <header class="head">
       <div><p class="kicker">motion ↓</p><h1 class="title big">Things that <em>move.</em></h1></div>
-      <p class="intro">Short films, sorted by kind: logo animations, product explainers and micro interactions. Each kind has its own page.</p>
+      <p class="intro">Short films, sorted by kind: logo animations, product explainers, adverts and micro interactions. Each kind has its own page.</p>
     </header>
   </section>
   {kinds.map((k, i) => (
     <section class={`wrap kind ${i % 2 ? 'flip' : ''}`}>
-      <a class="stack" href={`/motion/${k.slug}/`} tabindex="-1" aria-hidden="true">
+      <a class={`stack ${k.picks.length < 3 ? "two" : ""}`} href={`/motion/${k.slug}/`} tabindex="-1" aria-hidden="true">
         {k.picks.map((slug) => k.films.find((f) => f.slug === slug) || k.films[0]).map((f, j) => (
           <span class={`paper print still s${j}`}><img src={k.still ? k.still(f) : `/motion/${k.dir}/${f.slug}.webp`} alt="" width="1280" height="720" style={k.ar ? `aspect-ratio:${k.ar}` : undefined} loading={j ? 'lazy' : 'eager'}></span>
         ))}
@@ -33,6 +33,8 @@ import { kinds } from '../../data/motion.js';
   .kind{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(48px,7vw,112px);align-items:center;padding-bottom:var(--sec)}
   .flip .stack{order:2}
   .stack{position:relative;display:block;aspect-ratio:16/11}
+  .two{aspect-ratio:16/7.4}
+  .two .play{bottom:6%}
   .still{position:absolute;padding:10px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
   .still img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1B1815}
   .s0{left:0;top:0;width:56%;transform:rotate(-4deg);z-index:1}

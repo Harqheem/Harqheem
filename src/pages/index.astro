@@ -145,13 +145,13 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   <section class="wrap sec" aria-labelledby="mo-t">
     <header class="head">
       <div><p class="kicker">in motion ↓</p><h2 class="title" id="mo-t">Things that <em>move.</em></h2></div>
-      <p class="intro">I animate too: logos, product explainer films and micro interactions. Each kind has its own page, with sound.</p>
+      <p class="intro">I animate too: logos, product explainer films, adverts and micro interactions. Each kind has its own page, with sound.</p>
     </header>
-    <ul class="mo">
+    <ul class="mo mo4">
       {kinds.map((k, i) => (
         <li>
           <a class="mo-a" href={`/motion/${k.slug}/`}>
-            <span class="paper print mo-p" style={`transform:rotate(${[-2.5, 1.8, -1.5][i % 3]}deg)`}>
+            <span class="paper print mo-p" style={`transform:rotate(${[-2.5, 1.8, -1.5, 2.2][i % 4]}deg)`}>
               <span class="tape" style="left:38%;top:-14px;width:80px"></span>
               <img src={moStill(k)} alt="" width="1280" height="720" loading="lazy">
               <span class="mo-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
@@ -300,7 +300,9 @@ const src = (p, i, small = true) => ({ src: img(p, i, small), srcset: `${img(p, 
   .mo-n{display:block;font-size:clamp(28px,2.6vw,36px);letter-spacing:-.025em;margin-top:4px}
   .mo-a:hover .mo-n{color:var(--pen)}
   .mo-all{margin-top:56px}
-  @media (max-width:860px){.mo{grid-template-columns:1fr;gap:56px}}
+  .mo4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:1100px){.mo4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:860px){.mo,.mo4{grid-template-columns:1fr;gap:56px}}
 
   /* Habits */
   .habits{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
