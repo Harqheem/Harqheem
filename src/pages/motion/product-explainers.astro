@@ -18,7 +18,7 @@ const k = kinds.find((x) => x.slug === 'product-explainers');
           <div class="paper print fr" style={`transform:rotate(${i % 2 ? 1.1 : -1.1}deg)`}>
             <span class="tape" style="left:44%;top:-14px" aria-hidden="true"></span>
             <div class="scr">
-              <video src={`/motion/${k.dir}/${f.slug}.mp4`} poster={`/motion/${k.dir}/${f.slug}.webp`} preload="none" playsinline muted width="1280" height="720" aria-label={`${f.name} product explainer, ${secs(f.secs)}`}></video>
+              <video src={`/motion/${k.dir}/${f.slug}.mp4`} poster={`/motion/${k.dir}/${f.slug}.webp`} preload="none" playsinline muted width="1280" height="720" aria-label={`${f.name} product explainer, ${secs(f.secs)}`}>{f.captions && <track kind="captions" src={`/motion/${k.dir}/${f.slug}.vtt`} srclang="en" label="English" />}</video>
               <button class="go" type="button" aria-label={`Play the ${f.name} explainer with sound`}>
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
                 <span>{secs(f.secs)}</span>
@@ -29,7 +29,7 @@ const k = kinds.find((x) => x.slug === 'product-explainers');
           <div class="meta">
             <p class="hand no">no. {String(i + 1).padStart(2, '0')}</p>
             <h2 class="serif nm">{f.name}</h2>
-            <p class="mono m">{secs(f.secs)} · {f.voice}</p>
+            <p class="mono m">{secs(f.secs)} · {f.voice}{f.captions && ' · captions'}</p>
             <p class="t">{f.line}</p>
             {f.credit && <p class="mono credit">{f.credit}</p>}
             {f.work && <a class="ulink cs" href={f.work}>See the {f.name} case study</a>}
