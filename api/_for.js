@@ -15,6 +15,8 @@ const ADMIN_HASH = 'af99d88a46f75bd7440e7ba4c9b30a4a8d71d56b5475b57bc1266dd36098
 
 const ABC = 'abcdefghjkmnpqrstuvwxyz23456789'; // no 0/o, 1/l/i
 export const makeToken = (n) => Array.from({ length: n }, () => ABC[randomInt(ABC.length)]).join('');
+// Founder codes are six digits (the user's choice, 27 Dec).
+export const makeCode = () => String(randomInt(1000000)).padStart(6, '0');
 export const validId = (s) => typeof s === 'string' && /^[a-z0-9]{6}$/.test(s);
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 32);
 

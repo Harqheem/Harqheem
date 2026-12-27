@@ -3,16 +3,16 @@
 // Nothing about the film is in this file; it arrives from /api/for/unlock once the code checks out.
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="A private film · Harqheem" description="A private film. Open it with the code from your message." hidden>
+<Base title="A private film · Harqheem" description="A private film. Open it with the six-digit code from your message." hidden>
   <section class="wrap top pv" data-state="locked">
     <div class="locked">
       <p class="kicker">a private film ↓</p>
       <h1 class="title big">A film made <em>for you.</em></h1>
-      <p class="intro">Open it with the code from your message.</p>
+      <p class="intro">Open it with the six-digit code from your message.</p>
       <form class="code" novalidate>
         <label for="code">Code</label>
         <div class="row">
-          <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" inputmode="text" required>
+          <input id="code" name="code" autocomplete="off" spellcheck="false" maxlength="8" inputmode="numeric" pattern="[0-9 ]*" required>
           <button class="btn" type="submit">Open the film</button>
         </div>
         <p class="msg" role="status" aria-live="polite"></p>

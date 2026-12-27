@@ -4,7 +4,7 @@
 //                                                      otherwise the answer has an upload link
 // POST { key, action: 'upload', id }                → a fresh upload link for that film's video
 // POST { key, action: 'delete', id }                → removes the film, its video and its plays
-import { body, json, isAdmin, makeToken, validId, readPitch, savePitch, uploadLink, listAll, removePitch, parseEvent } from '../_for.js';
+import { body, json, isAdmin, makeToken, makeCode, validId, readPitch, savePitch, uploadLink, listAll, removePitch, parseEvent } from '../_for.js';
 import { put } from '@vercel/blob';
 
 const SITE = 'https://www.harqheem.com';
@@ -32,7 +32,7 @@ export async function POST(request) {
     if (!name) return json({ error: 'name needed' }, 400);
     let id;
     for (let i = 0; i < 5 && !id; i++) { const t = makeToken(6); if (!(await readPitch(t, true))) id = t; }
-    const p = { id, name, code: makeToken(6), film: `films/${id}/${makeToken(10)}.mp4`, created: new Date().toISOString() };
+    const p = { id, name, code: makeCode(), film: `films/${id}/${makeToken(10)}.mp4`, created: new Date().toISOString() };
     if (b.url) {
       let src;
       try { src = new URL(b.url, SITE); } catch { return json({ error: 'bad link' }, 400); }
