@@ -31,6 +31,7 @@ const k = kinds.find((x) => x.slug === 'product-explainers');
             <h2 class="serif nm">{f.name}</h2>
             <p class="mono m">{secs(f.secs)} · {f.voice}</p>
             <p class="t">{f.line}</p>
+            {f.credit && <p class="mono credit">{f.credit}</p>}
             {f.work && <a class="ulink cs" href={f.work}>See the {f.name} case study</a>}
           </div>
         </li>
@@ -42,6 +43,7 @@ const k = kinds.find((x) => x.slug === 'product-explainers');
 <style>
   .top{padding-top:clamp(48px,6vw,96px)}
   .back{display:inline-block;font-size:15px}
+  .credit{margin-top:12px;font-size:12px;color:var(--ink-2)}
   .k1{display:block;width:max-content;margin-top:48px}
   .big{font-size:clamp(56px,8vw,120px)}
   .films{list-style:none;display:grid;row-gap:clamp(96px,11vw,176px);padding-bottom:var(--sec)}

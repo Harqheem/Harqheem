@@ -13,6 +13,7 @@ export const logoFilms = [
   { slug: 'handsel', name: 'Handsel', secs: 8, how: 'Handwriting in ink', hand: 'signed in wet ink', line: 'A pen signs the name in wet ink, for a tool that handles client contracts and deposits.' },
 ];
 export const explainerFilms = [
+  { slug: 'gigm', name: 'GIG Mobility', secs: 45, voice: 'Original sound', hand: 'one small suitcase, all the way there', line: 'Unofficial concept. Booking a bus trip: a small suitcase fills with gifts, its traveller gets the last seat and joins the bus at a chosen pick-up point, and the gifts reach the people waiting. A 3D bus, moving streets and original sound.', credit: 'Unofficial concept by Harqheem. GIGM name and logo: GIG Mobility.' },
   { slug: 'kawo', name: 'Kawo', secs: 60, voice: 'Voiceover', hand: 'the barcode becomes the city', line: 'A delivery app. Buyer, rider and seller each ask one question about a parcel, and the barcode on its label becomes the city that answers them.', work: '/work/kawo/' },
   { slug: 'orgi', name: 'Orgi', secs: 64.5, voice: 'Voiceover', hand: 'nine steps, one huge shelf', line: 'Next-day shopping. One huge shelf of small rooms walks through an order step by step, from search to opening the box.', work: '/work/orgi/' },
   { slug: 'ledgerly', name: 'Ledgerly', secs: 47.5, voice: 'Voiceover', hand: 'one till roll, start to end', line: 'Expense tracking that works offline. One till roll runs through the whole film, from a paper receipt to the monthly total.', work: '/work/ledgerly/' },
